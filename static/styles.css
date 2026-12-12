@@ -1,0 +1,183 @@
+/* AICTE CertiShield Official Institutional Design System
+   Theme: National Enterprise GovTech (Light Mode, Authentic Institutional Palette)
+   Typography: Inter / Plus Jakarta Sans / Tabular Mono
+   Strict Rule: No AI neon glows, no dark cyber sci-fi palettes. Clean, crisp government software.
+*/
+
+:root {
+  /* Official GovTech Palette */
+  --bg-main: #F8FAFC;          /* Clean off-white canvas */
+  --bg-surface: #FFFFFF;       /* Pure white card container */
+  --bg-subtle: #F1F5F9;        /* Light slate sub-container */
+  --bg-hover: #E2E8F0;         /* Table hover row */
+  
+  /* Institutional Brand */
+  --gov-navy-900: #0F2C59;     /* AICTE Primary Header Navy */
+  --gov-navy-800: #1A365D;     /* Primary brand button */
+  --gov-navy-700: #2B4C7E;     /* Secondary active state */
+  --gov-navy-100: #EBF3FA;     /* Navy tint badge */
+  
+  /* Functional Semantic Status (Subtle, Non-Neon) */
+  --alert-red-900: #7F1D1D;    /* Crimson dark text */
+  --alert-red-700: #B91C1C;    /* Violation border */
+  --alert-red-100: #FEE2E2;    /* Violation light background */
+  --alert-red-50:  #FEF2F2;    /* Violation card background */
+  
+  --alert-green-900: #14532D;  /* Compliant dark text */
+  --alert-green-700: #15803D;  /* Compliant border */
+  --alert-green-100: #DCFCE7;  /* Compliant badge */
+  --alert-green-50:  #F0FDF4;  /* Compliant card background */
+  
+  --alert-amber-900: #78350F;  /* Warning dark text */
+  --alert-amber-700: #B45309;  /* Warning border */
+  --alert-amber-100: #FEF3C7;  /* Warning badge */
+  
+  /* Text & Border Colors */
+  --text-main: #0F172A;        /* Slate-900 high contrast */
+  --text-secondary: #475569;   /* Slate-600 metadata */
+  --text-muted: #64748B;       /* Slate-500 hints */
+  --border-light: #E2E8F0;     /* Slate-200 card borders */
+  --border-medium: #CBD5E1;    /* Slate-300 input borders */
+  
+  /* Shadows: Soft institutional elevation */
+  --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mono-font {
+  font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+}
+
+/* Institutional Card Styling */
+.gov-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.gov-card-interactive {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: var(--shadow-subtle);
+  transition: all 0.15s ease-in-out;
+}
+
+.gov-card-interactive:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-1px);
+}
+
+/* Document Viewport - Crisp Paper Container */
+.paper-viewport {
+  background: #E2E8F0;
+  border-radius: 6px;
+  border: 1px solid var(--border-medium);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.paper-sheet {
+  background: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #CBD5E1;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* SVG Bounding Boxes - Clean Administrative Borders (No Glow) */
+.bbox-rect {
+  transition: stroke-width 0.15s ease;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.bbox-rect:hover {
+  stroke-width: 3.5 !important;
+}
+
+.bbox-tamper-box {
+  stroke: #DC2626;
+  stroke-width: 2.5;
+  fill: rgba(220, 38, 38, 0.14);
+}
+
+.bbox-verified-box {
+  stroke: #16A34A;
+  stroke-width: 2;
+  fill: rgba(22, 163, 74, 0.10);
+}
+
+/* ELA Opacity Slider */
+input[type=range].gov-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  background: #CBD5E1;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type=range].gov-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gov-navy-800);
+  cursor: pointer;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+input[type=range].gov-slider::-webkit-slider-thumb:hover {
+  background: var(--gov-navy-900);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Tab Navigation */
+.nav-tab-active {
+  color: var(--gov-navy-900) !important;
+  border-bottom: 2px solid var(--gov-navy-900) !important;
+  font-weight: 600 !important;
+}
+
+.nav-tab-inactive {
+  color: var(--text-secondary) !important;
+  border-bottom: 2px solid transparent !important;
+}
+
+.nav-tab-inactive:hover {
+  color: var(--text-main) !important;
+  border-bottom-color: var(--border-medium) !important;
+}

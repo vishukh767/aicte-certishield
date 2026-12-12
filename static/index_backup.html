@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AICTE Regulatory Scrutiny & Document Authentication Portal</title>
+  
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="bg-slate-50 text-slate-900 flex flex-col min-h-screen">
+
+  <!-- ======================================================== -->
+  <!-- 1. NATIONAL GOVERNMENT STRIP (ACCESSIBILITY & IDENTITY)  -->
+  <!-- ======================================================== -->
+  <div class="bg-slate-900 text-slate-300 text-xs py-1.5 px-4 sm:px-8 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <span class="inline-block w-2.5 h-1.5 bg-amber-500 rounded-sm"></span>
+        <span class="font-medium tracking-wide">GOVERNMENT OF INDIA &bull; MINISTRY OF EDUCATION</span>
+      </div>
+      <div class="flex items-center space-x-4 text-[11px]">
+        <span class="hover:text-white cursor-pointer transition">Skip to Main Content</span>
+        <span class="text-slate-600">|</span>
+        <span class="hover:text-white cursor-pointer transition">English</span>
+        <span class="hover:text-white cursor-pointer transition">हिन्दी</span>
+        <span class="text-slate-600">|</span>
+        <span class="font-mono bg-slate-800 px-1.5 py-0.5 rounded text-slate-300">A-</span>
+        <span class="font-mono bg-slate-800 px-1.5 py-0.5 rounded text-white font-bold">A</span>
+        <span class="font-mono bg-slate-800 px-1.5 py-0.5 rounded text-slate-300">A+</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 2. OFFICIAL AICTE PORTAL HEADER                          -->
+  <!-- ======================================================== -->
+  <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Logo & Official Branding -->
+      <div class="flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-[#0F2C59] flex items-center justify-center text-white font-black text-xl shadow-sm border border-slate-300">
+          <i data-lucide="shield-check" class="w-7 h-7 text-amber-400"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-lg font-bold text-slate-900 tracking-tight">AICTE CertiShield</h1>
+            <span class="bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-semibold px-2 py-0.5 rounded">GovTech Production</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">All India Council for Technical Education &bull; Regulatory Scrutiny & Document Verification Portal</p>
+        </div>
+      </div>
+
+      <!-- Scrutiny Officer Badge & Session Info -->
+      <div class="flex items-center space-x-6">
+        <div class="hidden lg:block text-right">
+          <p class="text-xs font-semibold text-slate-800">Dr. R. Sharma, PhD</p>
+          <p class="text-[11px] text-slate-500">Scrutiny Committee Chairman &bull; Western Region (Pune)</p>
+        </div>
+        <div class="border-l border-slate-200 pl-4 flex items-center space-x-3">
+          <div class="w-9 h-9 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700">
+            <i data-lucide="user-check" class="w-5 h-5 text-blue-900"></i>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 mr-1.5"></span>
+            EoA 2025-26 Active
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Multi-Window Navigation Bar -->
+    <div class="border-t border-slate-200 bg-slate-50/70 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto flex space-x-8 text-sm overflow-x-auto">
+        
+        <button onclick="switchWindow('home')" id="tab-home" class="py-3 px-1 border-b-2 nav-tab-active flex items-center space-x-2 whitespace-nowrap transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 text-slate-700"></i>
+          <span>Scrutiny Command Center</span>
+        </button>
+
+        <button onclick="switchWindow('cockpit')" id="tab-cockpit" class="py-3 px-1 border-b-2 nav-tab-inactive flex items-center space-x-2 whitespace-nowrap transition">
+          <i data-lucide="file-search" class="w-4 h-4 text-slate-500"></i>
+          <span>Document Verification Window</span>
+        </button>
+
+        <button onclick="switchWindow('radar')" id="tab-radar" class="py-3 px-1 border-b-2 nav-tab-inactive flex items-center space-x-2 whitespace-nowrap transition">
+          <i data-lucide="building" class="w-4 h-4 text-slate-500"></i>
+          <span>Institutional Master Dossier & Radar</span>
+        </button>
+
+        <button onclick="switchWindow('rulebook')" id="tab-rulebook" class="py-3 px-1 border-b-2 nav-tab-inactive flex items-center space-x-2 whitespace-nowrap transition">
+          <i data-lucide="book-open" class="w-4 h-4 text-slate-500"></i>
+          <span>APH 2024-25 Statutory Gazette</span>
+        </button>
+
+        <button onclick="switchWindow('upload')" id="tab-upload" class="py-3 px-1 border-b-2 nav-tab-inactive flex items-center space-x-2 whitespace-nowrap transition">
+          <i data-lucide="upload" class="w-4 h-4 text-slate-500"></i>
+          <span>Ad-Hoc File Forensics Lab</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- 3. MAIN WORKSPACE / CONTENT WINDOWS                      -->
+  <!-- ======================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 py-6 flex-1 w-full">
+
+    <!-- ======================================================== -->
+    <!-- WINDOW 1: REGIONAL SCRUTINY COMMAND CENTER (HOME SCREEN) -->
+    <!-- ======================================================== -->
+    <div id="win-home" class="space-y-6">
+      
+      <!-- Welcome Announcement Banner -->
+      <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-[11px] font-bold text-blue-900 uppercase tracking-wider bg-blue-50 border border-blue-200 px-2 py-0.5 rounded mb-1.5">Official Scrutiny Directive</span>
+          <h2 class="text-base font-bold text-slate-900">Western Regional Directorate &bull; Extension of Approval (EoA) Scrutiny Session</h2>
+          <p class="text-xs text-slate-600 mt-1 max-w-2xl">
+            In accordance with <em>AICTE Approval Process Handbook (APH 2024-25) Chapter II</em>, all uploaded municipal fire NOCs, architect building plans, and land revenue titles are cross-audited against statutory requirements and metadata integrity.
+          </p>
+        </div>
+        <div class="flex items-center space-x-3 shrink-0">
+          <button onclick="switchWindow('cockpit'); loadSample('sample1_fire_noc_forged');" class="bg-[#0F2C59] hover:bg-[#1A365D] text-white px-4 py-2.5 rounded-lg text-xs font-semibold shadow-sm flex items-center space-x-2 transition">
+            <i data-lucide="file-search" class="w-4 h-4 text-amber-400"></i>
+            <span>Resume Current Scrutiny</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Executive KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <!-- Card 1 -->
+        <div class="gov-card p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Applications</span>
+            <span class="p-2 rounded bg-slate-100 text-slate-700"><i data-lucide="files" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline space-x-2">
+            <span class="text-2xl font-bold text-slate-900">10,482</span>
+            <span class="text-xs text-emerald-600 font-semibold">+8.4% YoY</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">EoA 2025-26 Intake Applications</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="gov-card p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Scrutinized Today</span>
+            <span class="p-2 rounded bg-blue-50 text-blue-700"><i data-lucide="check-square" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline space-x-2">
+            <span class="text-2xl font-bold text-blue-900">342</span>
+            <span class="text-xs text-slate-500 font-medium">/ 400 Target</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">Western Regional Office (WRO)</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="gov-card p-4 border-red-200 bg-red-50/20">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-red-900 uppercase tracking-wide">Forgeries Intercepted</span>
+            <span class="p-2 rounded bg-red-100 text-red-700"><i data-lucide="alert-triangle" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline space-x-2">
+            <span class="text-2xl font-bold text-red-700">18</span>
+            <span class="text-xs text-red-700 font-bold">CRITICAL</span>
+          </div>
+          <p class="text-[11px] text-red-800/80 mt-1">Tampered Dates & Reused Titles</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="gov-card p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Approval Holds (PS #4)</span>
+            <span class="p-2 rounded bg-amber-50 text-amber-700"><i data-lucide="lock" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline space-x-2">
+            <span class="text-2xl font-bold text-slate-900">14</span>
+            <span class="text-xs text-amber-700 font-semibold">Active Freezes</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">Dispatched to SHC Committee</p>
+        </div>
+
+      </div>
+
+      <!-- Active Scrutiny Table (Queue of Institutions) -->
+      <div class="gov-card overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50/50">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Regional Scrutiny Docket (Extension of Approval Queue)</h3>
+            <p class="text-xs text-slate-500">Live inspection queue for Committee Room 3 &bull; Western Region</p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <input type="text" placeholder="Filter by Institution or PID..." class="px-3 py-1.5 bg-white border border-slate-300 rounded text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-600 w-56">
+            <button class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded text-xs font-semibold transition">Search</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100/70 border-b border-slate-200 text-slate-600 font-semibold">
+              <tr>
+                <th class="py-3 px-4">Permanent ID</th>
+                <th class="py-3 px-4">Institution Name</th>
+                <th class="py-3 px-4">Document Under Review</th>
+                <th class="py-3 px-4">Integrity Index</th>
+                <th class="py-3 px-4">Scrutiny Status</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              
+              <!-- Row 1: Forged Fire NOC -->
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-3 px-4 font-mono font-semibold text-slate-800">1-102938491</td>
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-900">Shri Chhatrapati Institute of Engineering</div>
+                  <div class="text-[11px] text-slate-500">Kothrud, Pune &bull; Sanctioned Intake: 420</div>
+                </td>
+                <td class="py-3 px-4 text-slate-700">Fire Safety NOC (Annexure 2)</td>
+                <td class="py-3 px-4 font-mono font-bold text-red-600">5.0 / 100</td>
+                <td class="py-3 px-4">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-red-100 text-red-800 border border-red-200">
+                    Photoshop Date Altered
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <button onclick="switchWindow('cockpit'); loadSample('sample1_fire_noc_forged');" class="px-3 py-1 bg-red-700 hover:bg-red-800 text-white rounded font-semibold text-xs transition">
+                    Inspect Evidence
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 2: Reused Land Deed -->
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-3 px-4 font-mono font-semibold text-slate-800">1-304918274</td>
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-900">Saraswati Institute of Technology & Poly</div>
+                  <div class="text-[11px] text-slate-500">Haveli, Pune &bull; Sanctioned Intake: 360</div>
+                </td>
+                <td class="py-3 px-4 text-slate-700">Land Allotment Deed (Chapter III)</td>
+                <td class="py-3 px-4 font-mono font-bold text-red-600">5.0 / 100</td>
+                <td class="py-3 px-4">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-red-100 text-red-800 border border-red-200">
+                    Duplicate Title Reused
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <button onclick="switchWindow('cockpit'); loadSample('sample2_land_deed_reused');" class="px-3 py-1 bg-blue-900 hover:bg-blue-800 text-white rounded font-semibold text-xs transition">
+                    Inspect Evidence
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 3: Blueprint Deficit -->
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-3 px-4 font-mono font-semibold text-slate-800">1-884910283</td>
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-900">Apex Institute of Technology & Management</div>
+                  <div class="text-[11px] text-slate-500">Northern Zone &bull; Sanctioned Intake: 480</div>
+                </td>
+                <td class="py-3 px-4 text-slate-700">Architect Built-up Area Drawing</td>
+                <td class="py-3 px-4 font-mono font-bold text-amber-600">35.0 / 100</td>
+                <td class="py-3 px-4">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                    Area Shortfall (-3,750 m²)
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <button onclick="switchWindow('cockpit'); loadSample('sample3_blueprint_deficit');" class="px-3 py-1 bg-blue-900 hover:bg-blue-800 text-white rounded font-semibold text-xs transition">
+                    Inspect Evidence
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 4: Clean EoA -->
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-3 px-4 font-mono font-semibold text-slate-800">1-499102834</td>
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-900">Bharatiya College of Engineering & Research</div>
+                  <div class="text-[11px] text-slate-500">Shivajinagar, Pune &bull; Sanctioned Intake: 600</div>
+                </td>
+                <td class="py-3 px-4 text-slate-700">Fire Safety Compliance Certificate</td>
+                <td class="py-3 px-4 font-mono font-bold text-emerald-600">100.0 / 100</td>
+                <td class="py-3 px-4">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Compliant (Clear)
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <button onclick="switchWindow('cockpit'); loadSample('sample4_clean_eoa');" class="px-3 py-1 bg-slate-700 hover:bg-slate-800 text-white rounded font-semibold text-xs transition">
+                    View Dossier
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- WINDOW 2: EVIDENCE INSPECTION COCKPIT (SPLIT-SCREEN)     -->
+    <!-- ======================================================== -->
+    <div id="win-cockpit" class="hidden space-y-4">
+      
+      <!-- Top Preset Navigation Strip -->
+      <div class="bg-white border border-slate-200 p-3 rounded-lg shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center space-x-2 text-xs font-bold text-slate-700">
+          <i data-lucide="folder-open" class="w-4 h-4 text-blue-900"></i>
+          <span>CURRENT SCRUTINY CASE:</span>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button onclick="loadSample('sample1_fire_noc_forged')" id="sample-btn-1" class="px-3 py-1.5 rounded bg-red-50 border border-red-300 text-red-900 font-semibold hover:bg-red-100 transition flex items-center space-x-1.5">
+            <span class="w-2 h-2 rounded-full bg-red-600"></span>
+            <span>Case 1: Forged Fire NOC (Altered Date)</span>
+          </button>
+          <button onclick="loadSample('sample2_land_deed_reused')" id="sample-btn-2" class="px-3 py-1.5 rounded bg-slate-100 border border-slate-300 text-slate-700 hover:bg-slate-200 transition flex items-center space-x-1.5">
+            <span>Case 2: Reused Land Deed (Duplicate)</span>
+          </button>
+          <button onclick="loadSample('sample3_blueprint_deficit')" id="sample-btn-3" class="px-3 py-1.5 rounded bg-slate-100 border border-slate-300 text-slate-700 hover:bg-slate-200 transition flex items-center space-x-1.5">
+            <span>Case 3: Blueprint Deficit (Area Shortfall)</span>
+          </button>
+          <button onclick="loadSample('sample4_clean_eoa')" id="sample-btn-4" class="px-3 py-1.5 rounded bg-emerald-50 border border-emerald-300 text-emerald-900 font-semibold hover:bg-emerald-100 transition flex items-center space-x-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span>Case 4: Authentic Clean EoA</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Split Screen Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 min-h-[680px]">
+        
+        <!-- LEFT: EVIDENCE VIEWER (7 COLS) -->
+        <div class="lg:col-span-7 flex flex-col bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
+          
+          <!-- Viewport Controls -->
+          <div class="p-3 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+            
+            <div class="flex items-center space-x-2">
+              <span class="font-semibold text-slate-600">Zoom:</span>
+              <button onclick="adjustZoom(-0.1)" class="w-6 h-6 rounded bg-white border border-slate-300 hover:bg-slate-50 flex items-center justify-center text-slate-700 font-bold">-</button>
+              <span id="zoom-label" class="mono-font text-slate-800 w-12 text-center font-bold">100%</span>
+              <button onclick="adjustZoom(0.1)" class="w-6 h-6 rounded bg-white border border-slate-300 hover:bg-slate-50 flex items-center justify-center text-slate-700 font-bold">+</button>
+              <button onclick="resetZoom()" class="px-2 py-0.5 rounded bg-white border border-slate-300 hover:bg-slate-50 text-[11px] text-slate-600">Reset</button>
+            </div>
+
+            <!-- Forensic Layer Toggles -->
+            <div class="flex items-center space-x-4">
+              <label class="flex items-center space-x-1.5 cursor-pointer text-slate-700 font-medium">
+                <input type="checkbox" id="toggle-bboxes" checked onchange="toggleBoundingBoxes()" class="rounded border-slate-300 text-blue-900 focus:ring-0">
+                <span>Statutory Bounding Boxes</span>
+              </label>
+
+              <!-- ELA Opacity Slider -->
+              <div class="flex items-center space-x-2 bg-white px-2.5 py-1 rounded border border-slate-300">
+                <span class="text-slate-700 font-semibold flex items-center space-x-1">
+                  <i data-lucide="layers" class="w-3.5 h-3.5 text-blue-800"></i>
+                  <span>ELA Forensic Slider:</span>
+                </span>
+                <input type="range" id="ela-slider" min="0" max="100" value="0" oninput="updateElaOpacity(this.value)" class="gov-slider w-20">
+                <span id="ela-opacity-label" class="mono-font text-slate-600 w-8 text-right font-semibold">0%</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Document Viewport -->
+          <div class="paper-viewport flex-1 p-5 flex items-center justify-center relative overflow-auto select-none" id="viewport-container">
+            
+            <div id="canvas-wrapper" class="paper-sheet relative">
+              <img id="doc-original-img" src="" alt="Document Scan" class="max-w-none block" style="width: 580px; height: auto;">
+              <img id="doc-ela-img" src="" alt="ELA Heatmap" class="doc-layer max-w-none opacity-0 transition-opacity duration-75" style="mix-blend-mode: multiply;">
+              <svg id="doc-svg-layer" class="doc-layer w-full h-full" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+
+            <!-- Tooltip -->
+            <div id="bbox-tooltip" class="absolute hidden z-40 bg-slate-900 text-white p-3 rounded-lg shadow-xl text-xs max-w-xs pointer-events-none border border-slate-700">
+              <div class="font-bold text-amber-400 mb-1" id="tooltip-title">Violation Finding</div>
+              <p class="text-slate-300 text-[11px] leading-relaxed" id="tooltip-desc"></p>
+            </div>
+
+          </div>
+
+          <!-- Bottom Footer Information -->
+          <div class="p-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 font-medium">
+            <div class="flex items-center space-x-4">
+              <span class="flex items-center space-x-1.5"><span class="w-3 h-3 bg-red-600 rounded-sm"></span><span>Critical Discrepancy / Tamper</span></span>
+              <span class="flex items-center space-x-1.5"><span class="w-3 h-3 bg-emerald-600 rounded-sm"></span><span>Verified Statutory Rule</span></span>
+            </div>
+            <div class="mono-font text-[11px] text-slate-600">Document Resolution: 900 x 1200 DPI &bull; Archival Copy</div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: STATUTORY AUDIT & DISCREPANCY MATRIX (5 COLS) -->
+        <div class="lg:col-span-5 flex flex-col space-y-4">
+          
+          <!-- Integrity Score Gauge Card -->
+          <div class="bg-white border border-slate-200 p-5 rounded-lg shadow-sm">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slate-500 font-bold">Document Integrity Index</p>
+                <div class="flex items-baseline space-x-2 mt-1">
+                  <span id="score-number" class="text-4xl font-extrabold text-red-600 mono-font">5.0</span>
+                  <span class="text-sm text-slate-500 font-semibold">/ 100</span>
+                </div>
+                <div id="verdict-badge" class="mt-2 inline-flex items-center space-x-1.5 px-3 py-1 rounded text-xs font-bold bg-red-100 text-red-800 border border-red-300">
+                  <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                  <span>FLAGGED: FORGERY & NON-COMPLIANT</span>
+                </div>
+              </div>
+
+              <!-- Animated Gauge Circle -->
+              <div class="relative w-20 h-20">
+                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" stroke="#E2E8F0" stroke-width="8" fill="transparent" />
+                  <circle id="score-circle-bar" cx="50" cy="50" r="40" stroke="#DC2626" stroke-width="8" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="238" stroke-linecap="round" class="score-circle" />
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center flex-col">
+                  <i data-lucide="file-warning" id="gauge-icon" class="w-6 h-6 text-red-600"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Indicator Grid -->
+            <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-200 text-center text-xs">
+              <div class="bg-slate-50 p-2 rounded border border-slate-200">
+                <span class="text-slate-500 text-[10px] block font-medium">ELA Compression</span>
+                <strong id="stat-ela" class="text-red-700 mono-font font-bold">TAMPERED</strong>
+              </div>
+              <div class="bg-slate-50 p-2 rounded border border-slate-200">
+                <span class="text-slate-500 text-[10px] block font-medium">Software XMP</span>
+                <strong id="stat-software" class="text-red-700 mono-font font-bold truncate block">Photoshop</strong>
+              </div>
+              <div class="bg-slate-50 p-2 rounded border border-slate-200">
+                <span class="text-slate-500 text-[10px] block font-medium">Duplicate Deed</span>
+                <strong id="stat-duplicate" class="text-slate-700 mono-font font-bold">CLEAN</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Institution Dossier Details -->
+          <div class="bg-white border border-slate-200 p-4 rounded-lg shadow-sm text-xs space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-800" id="inst-name">Shri Chhatrapati Institute of Engineering</span>
+              <span id="inst-pid" class="mono-font bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-300 font-semibold">PID: 1-102938491</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-slate-600 pt-1">
+              <div>Region: <strong id="inst-region" class="text-slate-800">Western Region (Pune)</strong></div>
+              <div>Sanctioned Intake: <strong id="inst-intake" class="text-slate-800">420 seats</strong></div>
+            </div>
+          </div>
+
+          <!-- Statutory Violations Findings -->
+          <div class="bg-white border border-slate-200 p-4 rounded-lg shadow-sm flex-1 flex flex-col">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center justify-between mb-2.5 pb-2 border-b border-slate-200">
+              <span class="flex items-center space-x-1.5">
+                <i data-lucide="scale" class="w-4 h-4 text-blue-900"></i>
+                <span>APH Statutory Breaches</span>
+              </span>
+              <span id="violation-count-badge" class="px-2 py-0.5 rounded bg-red-100 text-red-800 border border-red-200 font-bold text-[10px]">1 Critical</span>
+            </h3>
+
+            <div id="violations-list" class="space-y-2.5 overflow-y-auto max-h-56 pr-1 flex-1">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Discrepancy Table -->
+          <div class="bg-white border border-slate-200 p-4 rounded-lg shadow-sm">
+            <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Web Form vs. Physical Document Verification</h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 text-slate-500 text-[11px]">
+                    <th class="pb-1.5">Parameter</th>
+                    <th class="pb-1.5">Web Form Entry</th>
+                    <th class="pb-1.5">Certified in Plan</th>
+                    <th class="pb-1.5 text-right">Result</th>
+                  </tr>
+                </thead>
+                <tbody id="discrepancy-table-body" class="divide-y divide-slate-100 mono-font text-[11px]">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Operational Actions -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button onclick="triggerApprovalHoldModal()" class="w-full py-2.5 px-3 bg-red-700 hover:bg-red-800 text-white rounded-lg text-xs font-bold shadow-sm transition flex items-center justify-center space-x-1.5">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+              <span>Dispatch Approval Hold</span>
+            </button>
+            <button onclick="openCertificateModal()" class="w-full py-2.5 px-3 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 rounded-lg text-xs font-semibold shadow-sm transition flex items-center justify-center space-x-1.5">
+              <i data-lucide="printer" class="w-4 h-4 text-slate-600"></i>
+              <span>BSA Sec 63 Dossier</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- WINDOW 3: INSTITUTIONAL MASTER DOSSIER & RADAR (PS #2)   -->
+    <!-- ======================================================== -->
+    <div id="win-radar" class="hidden space-y-6">
+      
+      <div class="gov-card p-6">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+              <i data-lucide="network" class="w-5 h-5 text-blue-900"></i>
+              <span>Canonical Institutional Risk Radar & Cross-Bureau Mesh</span>
+            </h2>
+            <p class="text-xs text-slate-600 mt-0.5">Centralizing institution-level telemetry across Approval, Regulation, Vigilance, and Finance cells.</p>
+          </div>
+          <span class="bg-blue-100 text-blue-900 border border-blue-300 text-xs px-3 py-1 rounded font-semibold">Federated Institution Master ID</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Bureau 1 -->
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-xs text-slate-800">Scrutiny Bureau (PS #5)</span>
+              <span class="bg-red-100 text-red-800 text-[10px] px-2 py-0.5 rounded font-mono font-bold">TAMPER ALERT</span>
+            </div>
+            <p class="text-xs text-slate-600">Altered Fire NOC uploaded on portal; ELA localized error spike detected.</p>
+            <div class="pt-2 border-t border-slate-200 flex justify-between text-xs">
+              <span class="text-slate-500">Document Integrity Index:</span>
+              <span class="font-bold text-red-600">5.0 / 100</span>
+            </div>
+          </div>
+
+          <!-- Bureau 2 -->
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-xs text-slate-800">Approval Bureau (PS #4)</span>
+              <span class="bg-red-100 text-red-800 text-[10px] px-2 py-0.5 rounded font-mono font-bold">APPROVAL HOLD</span>
+            </div>
+            <p class="text-xs text-slate-600">EoA 2025-26 workflow frozen. College summoned before Standing Hearing Committee (SHC).</p>
+            <div class="pt-2 border-t border-slate-200 flex justify-between text-xs">
+              <span class="text-slate-500">Approval State:</span>
+              <span class="font-bold text-amber-700">HEARING_MANDATED</span>
+            </div>
+          </div>
+
+          <!-- Bureau 3 -->
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-xs text-slate-800">Finance Bureau (PS #1)</span>
+              <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded font-mono font-bold">LIEN LOCKED</span>
+            </div>
+            <p class="text-xs text-slate-600">Security Deposit Fixed Deposit Receipt (FDR) maturity refund suspended.</p>
+            <div class="pt-2 border-t border-slate-200 flex justify-between text-xs">
+              <span class="text-slate-500">Joint Security Lien:</span>
+              <span class="font-bold text-slate-800">₹35,00,000 (HALTED)</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- WINDOW 4: APH 2024-25 STATUTORY GAZETTE & RULEBOOK       -->
+    <!-- ======================================================== -->
+    <div id="win-rulebook" class="hidden space-y-6">
+      
+      <div class="gov-card p-6">
+        <h2 class="text-base font-bold text-slate-900 mb-2 flex items-center space-x-2">
+          <i data-lucide="book-open" class="w-5 h-5 text-blue-900"></i>
+          <span>AICTE Approval Process Handbook (APH 2024-25) Enacted Rulebook</span>
+        </h2>
+        <p class="text-xs text-slate-600 mb-6">Deterministic statutory norms and legal mandates codified into the CertiShield Scrutiny Engine.</p>
+
+        <div class="space-y-4 text-xs">
+          <div class="p-4 bg-white border border-slate-200 rounded-lg">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-blue-950 text-sm">Chapter II, Clause 4.3(b) &bull; Fire Safety Certificate Validity</span>
+              <span class="bg-red-50 text-red-800 border border-red-200 text-[10px] px-2 py-0.5 rounded font-bold">CRITICAL MANDATE</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">
+              Every technical institution must possess an active Fire Safety Certificate issued by the competent municipal or government fire authority. The validity must cover the entirety of the academic cycle through June 30 of the following year. Any alteration or expiry triggers an automatic Approval Hold.
+            </p>
+          </div>
+
+          <div class="p-4 bg-white border border-slate-200 rounded-lg">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-blue-950 text-sm">Chapter III, Clause 1.2 &bull; Contiguous Land Norms</span>
+              <span class="bg-red-50 text-red-800 border border-red-200 text-[10px] px-2 py-0.5 rounded font-bold">CRITICAL MANDATE</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">
+              Land allocated for technical education must be single, unencumbered, and contiguous. Minimum mandated acreage is: Urban Category: 2.50 Acres; Rural Category: 5.00 Acres; Mega/Metro Category: 1.50 Acres. Reusing land titles across affiliated trusts constitutes punishable regulatory fraud.
+            </p>
+          </div>
+
+          <div class="p-4 bg-white border border-slate-200 rounded-lg">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-blue-950 text-sm">Annexure 4, Table 2.1 &bull; Built-Up Area & Cadre Norms</span>
+              <span class="bg-amber-50 text-amber-800 border border-amber-200 text-[10px] px-2 py-0.5 rounded font-bold">HIGH SEVERITY</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">
+              Total physical built-up area certified in building plans must equal or exceed calculated requirements based on sanctioned divisions. Measurement divergence between web portal inputs and physical drawings exceeding 2% triggers re-scrutiny and inspection penalty.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- WINDOW 5: AD-HOC FILE FORENSICS LAB (UPLOAD)             -->
+    <!-- ======================================================== -->
+    <div id="win-upload" class="hidden space-y-6">
+      
+      <div class="gov-card p-8 max-w-2xl mx-auto border-2 border-dashed border-slate-300 text-center">
+        <div class="w-12 h-12 rounded-full bg-blue-50 border border-blue-200 mx-auto flex items-center justify-center text-blue-900 mb-3">
+          <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+        </div>
+        <h2 class="text-base font-bold text-slate-900 mb-1">Upload Document for Instant Scrutiny</h2>
+        <p class="text-xs text-slate-500 mb-5">Supported formats: PDF (multi-page), PNG, JPEG. Max file size: 25 MB.</p>
+
+        <form id="upload-form" class="space-y-4 max-w-md mx-auto text-left" onsubmit="handleLiveUpload(event)">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Document Classification:</label>
+            <select id="upload-doc-type" class="w-full bg-white border border-slate-300 rounded px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-blue-900">
+              <option value="FIRE_SAFETY_NOC">Fire Safety NOC (Chapter II Clause 4.3b)</option>
+              <option value="LAND_DEED">Land Conversion Order (Chapter III Clause 1.2)</option>
+              <option value="ARCHITECT_CERTIFICATE">Architect Building Plan (Annexure 4)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Declared Built-up Area in Web Form (sq. meters):</label>
+            <input type="number" id="upload-declared-area" value="12500" class="w-full bg-white border border-slate-300 rounded px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-blue-900">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Upload File:</label>
+            <input type="file" id="upload-file-input" required accept=".pdf,.png,.jpg,.jpeg" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-slate-300 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-800 hover:file:bg-slate-200 cursor-pointer">
+          </div>
+
+          <button type="submit" class="w-full py-2.5 bg-[#0F2C59] hover:bg-[#1A365D] text-white rounded text-xs font-bold shadow-sm transition flex items-center justify-center space-x-2">
+            <i data-lucide="play" class="w-4 h-4 text-amber-400"></i>
+            <span>Run Forensic Verification Pipeline</span>
+          </button>
+        </form>
+
+        <div id="upload-stepper" class="hidden mt-6 pt-4 border-t border-slate-200 text-left space-y-2 text-xs">
+          <div class="flex items-center space-x-2 text-emerald-700 font-semibold"><i data-lucide="check-circle" class="w-4 h-4"></i><span>Antivirus and PDF stream validation passed</span></div>
+          <div class="flex items-center space-x-2 text-emerald-700 font-semibold"><i data-lucide="check-circle" class="w-4 h-4"></i><span>XMP metadata and producer inspection complete</span></div>
+          <div class="flex items-center space-x-2 text-blue-900 font-bold animate-pulse"><i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Computing Error Level Analysis (ELA) pixel difference...</span></div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- 4. MODALS (BSA SEC 63 CERTIFICATE & ACTION DIALOGS)      -->
+  <!-- ======================================================== -->
+  
+  <!-- Modal: BSA Sec 63 Court Certificate -->
+  <div id="modal-certificate" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-2xl w-full border border-slate-300 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div class="flex items-center space-x-2 text-blue-950 font-bold text-sm">
+          <i data-lucide="file-check-2" class="w-5 h-5 text-blue-900"></i>
+          <span>Section 63(4) Bharatiya Sakshya Adhiniyam, 2023 Electronic Certificate</span>
+        </div>
+        <button onclick="closeModal('modal-certificate')" class="text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="text-xs text-slate-800 leading-relaxed space-y-3 font-serif bg-slate-50/50 p-5 border border-slate-200 rounded" id="certificate-content">
+        <!-- Injected via JS -->
+      </div>
+
+      <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+        <span class="text-[11px] text-slate-500 font-mono">Statutory Audit Trail Record #AICTE-SCRUTINY-2025</span>
+        <button onclick="window.print()" class="px-4 py-2 bg-[#0F2C59] hover:bg-[#1A365D] text-white rounded text-xs font-semibold flex items-center space-x-1.5 shadow-sm">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Print Statutory Certificate</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Approval Hold Confirmation -->
+  <div id="modal-freeze" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-md w-full border border-red-300 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center space-x-3 text-red-700">
+        <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center shrink-0">
+          <i data-lucide="lock" class="w-5 h-5 text-red-700"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm text-slate-900">Cross-Bureau Approval Hold Activated</h3>
+          <p class="text-xs text-slate-500">Statutory Enforcement Order Dispatched</p>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-xs bg-slate-50 p-3 rounded border border-slate-200 font-mono text-slate-700" id="freeze-actions-list">
+        <!-- Injected via JS -->
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="closeModal('modal-freeze')" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded text-xs font-semibold">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 5. GOVERNMENT FOOTER                                     -->
+  <!-- ======================================================== -->
+  <footer class="bg-white border-t border-slate-200 py-6 px-4 sm:px-8 mt-auto text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; 2025-26 All India Council for Technical Education (AICTE), New Delhi. All Rights Reserved.</p>
+      <div class="flex items-center space-x-4">
+        <span>National Informatics Centre (NIC) Hosting</span>
+        <span>&bull;</span>
+        <span>GIGW Compliant</span>
+        <span>&bull;</span>
+        <span>DPDP Act 2023 Certified</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

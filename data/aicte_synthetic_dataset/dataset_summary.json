@@ -1,0 +1,56 @@
+{
+  "dataset_name": "AICTE_SIH_Synthetic_Dataset_v1.0",
+  "problem_id": "SIH26261",
+  "generated_at": "2026-10-25T06:52:13",
+  "regulation_version": "AICTE_Handbook_2024-25",
+  "statistics": {
+    "applications": 300,
+    "documents": 4019,
+    "anomalous_documents": 2307,
+    "missing_documents": 283,
+    "anomaly_rate_%": 57.4,
+    "faculty_records": 7421,
+    "infrastructure_records": 300,
+    "verification_responses": 2037,
+    "cases": 300,
+    "audit_trail_entries": 881,
+    "states_covered": 15,
+    "app_type_breakdown": {
+      "EoA": 183,
+      "New Programme": 47,
+      "Intake Increase": 36,
+      "Change of Site": 15,
+      "Closure": 19
+    }
+  },
+  "document_types": [
+    "Trust_Registration_Certificate",
+    "Land_Ownership_Document",
+    "Building_Completion_Certificate",
+    "State_Govt_NOC",
+    "Fire_Safety_NOC",
+    "Affidavit_Undertaking",
+    "Previous_AICTE_Approval_Letter",
+    "NBA_Accreditation_Certificate",
+    "NAAC_Grade_Certificate",
+    "Fee_Regulation_Certificate",
+    "Deficiency_Compliance_Report",
+    "Faculty_Salary_Certificate",
+    "Land_Use_Certificate",
+    "Environment_Clearance",
+    "Structural_Safety_Certificate"
+  ],
+  "anomaly_types": [
+    "MISSING_DOCUMENT",
+    "DATE_MISMATCH",
+    "FONT_ANOMALY",
+    "METADATA_ANOMALY",
+    "CONTENT_ALTERATION",
+    "DUPLICATE_DOCUMENT",
+    "VERIFICATION_FAIL",
+    "EXPIRED_DOCUMENT_RESUBMITTED",
+    "SIGNATURE_MISMATCH",
+    "SEAL_INCONSISTENCY",
+    "INTAKE_FIGURE_ALTERED"
+  ]
+}

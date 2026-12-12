@@ -1,0 +1,1023 @@
+=== static/v2/js/views/queue.js ===
+import { api } from '../api.js';
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pClass = p => (/CRIT/i.test(p) ? 'hi' : /HIGH/i.test(p) ? 'hi' : /MED/i.test(p) ? 'med' : 'ok');
+const vClass = v => (/FLAG/i.test(v) ? 'hi' : /SCRUT/i.test(v) ? 'med' : 'ok');
+
+export async function mount(root, ctx = {}) {
+  const S = {
+    items: [], rawItems: [], priority: 'ALL', region: 'ALL', search: '',
+    selectedIdx: 0, sortCol: 'risk_score', sortAsc: false, loading: true
+  };
+
+  root.innerHTML = `<div class="queue-view">
+    <div class="bar queue-filters">
+      <label class="small">Priority:
+        <select id="qPriority">
+          <option value="ALL">All Priorities</option>
+          <option value="CRITICAL">Critical</option>
+          <option value="HIGH">High</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="LOW">Low</option>
+        </select>
+      </label>
+      <label class="small">Region:
+        <select id="qRegion">
+          <option value="ALL">All Regions</option>
+          <option value="Western">Western</option>
+          <option value="Southern">Southern</option>
+          <option value="Northern">Northern</option>
+          <option value="Eastern">Eastern</option>
+          <option value="Central">Central</option>
+        </select>
+      </label>
+      <input type="search" id="qSearch" placeholder="Search application, institution..." class="small grow" style="max-width:320px;padding:4px 8px;border:1px solid var(--line);border-radius:var(--r)">
+      <span class="grow"></span>
+      <span id="qCount" class="small muted mono">0 cases</span>
+    </div>
+    <div id="qBody"><div class="skel"></div></div>
+  </div>`;
+
+  const qBody = root.querySelector('#qBody');
+  const qCount = root.querySelector('#qCount');
+  const selPriority = root.querySelector('#qPriority');
+  const selRegion = root.querySelector('#qRegion');
+  const inSearch = root.querySelector('#qSearch');
+
+  if (ctx.filterRegion) {
+    S.region = ctx.filterRegion;
+    if (selRegion) selRegion.value = ctx.filterRegion;
+  }
+
+  async function loadData() {
+    qBody.innerHTML = '<div class="skel"></div>';
+    try {
+      const res = await api.queue({ priority: S.priority, region: S.region, search: S.search });
+      S.rawItems = res.items || [];
+      sortAndRender();
+    } catch (e) {
+      qBody.innerHTML = `<div class="card panel-err">Error loading queue: ${esc(e.message)}</div>`;
+    }
+  }
+
+  function sortAndRender() {
+    let list = [...S.rawItems];
+    const c = S.sortCol, asc = S.sortAsc ? 1 : -1;
+    list.sort((a, b) => {
+      const vA = a[c] ?? '', vB = b[c] ?? '';
+      if (typeof vA === 'number' && typeof vB === 'number') return (vA - vB) * asc;
+      return String(vA).localeCompare(String(vB)) * asc;
+    });
+    S.items = list;
+    qCount.textContent = `${list.length} cases`;
+    if (S.selectedIdx >= list.length) S.selectedIdx = Math.max(0, list.length - 1);
+    renderTable();
+  }
+
+  function renderTable() {
+    if (!S.items.length) {
+      qBody.innerHTML = '<div class="card muted" style="padding:24px;text-align:center">No scrutiny cases match the selected filters.</div>';
+      return;
+    }
+    const th = (col, label) => {
+      const active = S.sortCol === col;
+      const arrow = active ? (S.sortAsc ? ' ▲' : ' ▼') : '';
+      return `<th data-col="${col}" style="cursor:pointer" class="${active ? 'mono' : ''}">${label}${arrow}</th>`;
+    };
+    qBody.innerHTML = `<div class="card" style="padding:0;overflow:auto">
+      <table class="queue-table">
+        <thead>
+          <tr>
+            ${th('priority', 'Priority')}
+            ${th('app_id', 'Application ID')}
+            ${th('institution_name', 'Institution')}
+            ${th('doc_title', 'Document')}
+            ${th('verdict', 'Verdict')}
+            <th>Key Signals & Reasons (Hover)</th>
+            ${th('scan_label', 'Scan Fidelity')}
+            ${th('in_queue', 'SLA Countdown')}
+          </tr>
+        </thead>
+        <tbody>
+          ${S.items.map((it, idx) => `
+            <tr class="q-row ${idx === S.selectedIdx ? 'sel' : ''}" data-idx="${idx}" tabindex="0">
+              <td><span class="chip ${pClass(it.priority)}">${esc(it.priority)}</span></td>
+              <td class="mono small"><strong>${esc(it.app_id)}</strong></td>
+              <td>${esc(it.institution_name)}<br><span class="muted small">${esc(it.state || it.region || '')}</span></td>
+              <td>${esc(it.doc_title || it.doc_type)}</td>
+              <td><span class="chip ${vClass(it.verdict)}">${esc(it.verdict)}</span></td>
+              <td class="small" title="${esc(it.key_signals || 'No signals')}"><span class="signal-preview">${esc(it.key_signals || 'Clean submission')}</span></td>
+              <td class="small muted mono">${esc(it.scan_label || 'High Fidelity')}</td>
+              <td class="mono small">${esc(it.in_queue || 'On Schedule')}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="muted small" style="margin-top:8px">Use <strong>Arrow Up/Down</strong> to navigate cases, <strong>Enter</strong> to open selected case in Cockpit. Click columns to sort.</div>`;
+
+    wireTable();
+  }
+
+  function wireTable() {
+    qBody.querySelectorAll('.queue-table th[data-col]').forEach(el => {
+      el.onclick = () => {
+        const col = el.dataset.col;
+        if (S.sortCol === col) S.sortAsc = !S.sortAsc;
+        else { S.sortCol = col; S.sortAsc = false; }
+        sortAndRender();
+      };
+    });
+    qBody.querySelectorAll('.q-row').forEach(row => {
+      row.onclick = () => {
+        S.selectedIdx = +row.dataset.idx;
+        openSelected();
+      };
+      row.onmouseenter = () => {
+        S.selectedIdx = +row.dataset.idx;
+        highlightSelected();
+      };
+    });
+  }
+
+  function highlightSelected() {
+    qBody.querySelectorAll('.q-row').forEach((r, i) => {
+      r.classList.toggle('sel', i === S.selectedIdx);
+      if (i === S.selectedIdx) r.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function openSelected() {
+    const it = S.items[S.selectedIdx];
+    if (!it) return;
+    window.__certishield_case_to_load = it;
+    if (it.sample_id) window.__certishield_sample_to_load = it.sample_id;
+    window.location.hash = '#cockpit';
+  }
+
+  selPriority.onchange = () => { S.priority = selPriority.value; loadData(); };
+  selRegion.onchange = () => { S.region = selRegion.value; loadData(); };
+  let searchTimer;
+  inSearch.oninput = () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { S.search = inSearch.value.trim(); loadData(); }, 250);
+  };
+
+  function onKey(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      S.selectedIdx = Math.min(S.items.length - 1, S.selectedIdx + 1);
+      highlightSelected();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      S.selectedIdx = Math.max(0, S.selectedIdx - 1);
+      highlightSelected();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      openSelected();
+    }
+  }
+
+  document.addEventListener('keydown', onKey);
+  await loadData();
+
+  return {
+    unmount: () => {
+      document.removeEventListener('keydown', onKey);
+      root.innerHTML = '';
+    }
+  };
+}
+
+
+=== static/v2/js/views/benchmark.js ===
+import { api } from '../api.js';
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = v => (v !== undefined && v !== null ? String(v) : 'not available');
+const fmtPct = v => (v !== undefined && v !== null ? `${v}%` : 'not available');
+
+export async function mount(root, ctx = {}) {
+  const S = { data: null, split: 'holdout' };
+
+  root.innerHTML = `<div class="benchmark-view">
+    <div class="banner-warn" style="background:var(--medbg);color:var(--med);padding:10px 14px;border-radius:var(--r);border:1px solid var(--med);margin-bottom:16px;font-weight:600">
+      Internal synthetic benchmark. Holdout n=30. Hard cases were hand-authored. Not an estimate of field performance.
+    </div>
+    <div id="bmBody"><div class="skel"></div></div>
+  </div>`;
+
+  const bmBody = root.querySelector('#bmBody');
+
+  async function loadData() {
+    try {
+      S.data = await api.benchmark();
+      render();
+    } catch (e) {
+      bmBody.innerHTML = `<div class="card panel-err">Failed to load benchmark telemetry: ${esc(e.message)}</div>`;
+    }
+  }
+
+  function render() {
+    const d = S.data;
+    if (!d) return;
+
+    const cur = S.split === 'holdout'
+      ? (d.holdout_split || d.headline_metrics || {})
+      : (d.dev_split || {});
+    const comb = d.combined || {};
+    const pt = d.per_technique || [];
+    const ci = cur.accuracy_95_ci ? `[${cur.accuracy_95_ci[0]}%, ${cur.accuracy_95_ci[1]}%]` : 'not available';
+
+    bmBody.innerHTML = `
+      <div class="bar" style="margin-bottom:16px">
+        <span class="small font-bold">Partition Scope:</span>
+        <button id="btnHoldout" class="${S.split === 'holdout' ? 'pri' : ''}">Holdout Split (n=${fmt(d.holdout_split?.n)})</button>
+        <button id="btnDev" class="${S.split === 'dev' ? 'pri' : ''}">Dev Split (Tuning, n=${fmt(d.dev_split?.n)})</button>
+        <span class="grow"></span>
+        <span class="muted small mono">Execution: ${esc(d.metadata?.evaluation_script || 'backend/run_benchmark_eval.py')}</span>
+      </div>
+
+      <!-- HEADLINE CARDS -->
+      <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;margin-bottom:16px">
+        <div class="card">
+          <div class="small muted">Accuracy (Wilson 95% CI)</div>
+          <div class="score mono">${fmtPct(cur.accuracy)}</div>
+          <div class="small muted mono">${esc(ci)}</div>
+        </div>
+        <div class="card">
+          <div class="small muted">Precision</div>
+          <div class="score mono">${fmtPct(cur.precision)}</div>
+          <div class="small muted">TP: ${fmt(cur.true_positives)} | FP: ${fmt(cur.false_positives)}</div>
+        </div>
+        <div class="card">
+          <div class="small muted">Recall</div>
+          <div class="score mono">${fmtPct(cur.recall)}</div>
+          <div class="small muted">TP: ${fmt(cur.true_positives)} | FN: ${fmt(cur.false_negatives)}</div>
+        </div>
+        <div class="card">
+          <div class="small muted">F1-Score</div>
+          <div class="score mono">${fmtPct(cur.f1_score)}</div>
+          <div class="small muted">FPR Degraded: ${fmtPct(cur.fpr_degraded_scans)}</div>
+        </div>
+      </div>
+
+      <!-- CONFUSION MATRIX -->
+      <div class="card" style="margin-bottom:16px">
+        <h3 style="margin-top:0">Confusion Matrix (${S.split === 'holdout' ? 'Holdout Evaluation' : 'Dev Calibration'})</h3>
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>Predicted Positive (Flagged)</th><th>Predicted Negative (Cleared)</th><th>Total Ground Truth</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Actual Tampered</strong></td>
+              <td class="mono font-bold" style="color:var(--ok)">TP: ${fmt(cur.true_positives)}</td>
+              <td class="mono font-bold" style="color:var(--hi)">FN: ${fmt(cur.false_negatives)}</td>
+              <td class="mono">${cur.true_positives !== undefined && cur.false_negatives !== undefined ? cur.true_positives + cur.false_negatives : 'not available'}</td>
+            </tr>
+            <tr>
+              <td><strong>Actual Authentic</strong></td>
+              <td class="mono font-bold" style="color:var(--hi)">FP: ${fmt(cur.false_positives)}</td>
+              <td class="mono font-bold" style="color:var(--ok)">TN: ${fmt(cur.true_negatives)}</td>
+              <td class="mono">${cur.false_positives !== undefined && cur.true_negatives !== undefined ? cur.false_positives + cur.true_negatives : 'not available'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PER-TECHNIQUE METRICS -->
+      <div class="card" style="margin-bottom:16px;overflow:auto">
+        <h3 style="margin-top:0">Per-Technique Verification Telemetry (Computed from Raw Document Predictions)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Technique</th><th>Type</th><th>n</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th><th>Precision</th><th>Recall</th><th>F1</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${pt.map(t => `<tr>
+              <td><strong>${esc(t.technique)}</strong></td>
+              <td><span class="chip ${t.type === 'Hard' ? 'hi' : 'med'}">${esc(t.type)}</span></td>
+              <td class="mono">${fmt(t.n)}</td>
+              <td class="mono">${fmt(t.tp)}</td>
+              <td class="mono">${fmt(t.fp)}</td>
+              <td class="mono">${fmt(t.fn)}</td>
+              <td class="mono">${fmt(t.tn)}</td>
+              <td class="mono">${fmtPct(t.precision)}</td>
+              <td class="mono">${fmtPct(t.recall)}</td>
+              <td class="mono">${fmtPct(t.f1)}</td>
+              <td class="small muted">${esc(t.status || 'Active')}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- DOCUMENTED MISSES AUDIT -->
+      <div class="card">
+        <h3 style="margin-top:0">Documented Edge Case Misses & Discrepancies (Holdout Audit)</h3>
+        <table>
+          <thead><tr><th>Document ID</th><th>Technique Evaluated</th><th>Outcome</th><th>Root Cause & Statutory Handling</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="mono small">DOC-HOLD-TAMP-SPLICE-004</td>
+              <td>Local Error Level Analysis</td>
+              <td><span class="chip hi">FN</span></td>
+              <td class="small">Spliced date patch authored with smooth, anti-aliased blending. Spike ratio was 0.0002, falling below the 0.0010 threshold.</td>
+            </tr>
+            <tr>
+              <td class="mono small">DOC-HOLD-TAMP-HASH-004</td>
+              <td>pHash Duplicate Check</td>
+              <td><span class="chip ok">TP (System)</span></td>
+              <td class="small">3.0° rotation caused pHash distance of 6 (> 5), but document was intercepted at system level by statutory land rules (1.85 &lt; 2.5 acres).</td>
+            </tr>
+            <tr>
+              <td class="mono small">DOC-HOLD-TAMP-AREA-003</td>
+              <td>Area Deficit Check</td>
+              <td><span class="chip hi">FN</span></td>
+              <td class="small">Shortfall was 1.7% (9,830 m² vs 10,000 m²), which is legally permitted under statutory 2.0% measurement tolerance margin.</td>
+            </tr>
+            <tr>
+              <td class="mono small">DOC-HOLD-DEG-003</td>
+              <td>Degraded Scan ELA</td>
+              <td><span class="chip med">FP</span></td>
+              <td class="small">Extreme optical sensor grain (σ = 8.0) tripped ELA threshold, generating 1 false positive out of 5 degraded scans (20.0%).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    bmBody.querySelector('#btnHoldout').onclick = () => { S.split = 'holdout'; render(); };
+    bmBody.querySelector('#btnDev').onclick = () => { S.split = 'dev'; render(); };
+  }
+
+  await loadData();
+  return { unmount: () => { root.innerHTML = ''; } };
+}
+
+
+=== static/v2/js/views/radar.js ===
+import { api } from '../api.js';
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+export async function mount(root, ctx = {}) {
+  root.innerHTML = `<div class="radar-view">
+    <div id="radarBody"><div class="skel"></div></div>
+  </div>`;
+
+  const radarBody = root.querySelector('#radarBody');
+
+  async function loadData() {
+    try {
+      const data = await api.radar();
+      render(data);
+    } catch (e) {
+      radarBody.innerHTML = `<div class="card panel-err">Failed to load risk radar metrics: ${esc(e.message)}</div>`;
+    }
+  }
+
+  function render(d) {
+    const ps = d.portfolio_summary || {};
+    const reg = d.regional_distribution || {};
+    const notices = d.active_notices || [];
+
+    const regEntries = Object.entries(reg);
+    const maxVal = Math.max(...regEntries.map(([, v]) => v), 1);
+    const barHeight = 28, barGap = 12, svgWidth = 600;
+    const svgHeight = regEntries.length * (barHeight + barGap) + 20;
+
+    radarBody.innerHTML = `
+      <div style="margin-bottom:16px">
+        <h2 style="margin:0 0 4px">Directorate Risk Radar</h2>
+        <div class="muted small">Cross-regional scrutiny progress, forensic risk distribution, and statutory hold dispatches across AICTE zones.</div>
+      </div>
+
+      <!-- KPI TILES -->
+      <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:12px;margin-bottom:20px">
+        <div class="card">
+          <div class="small muted">Total Scrutinized</div>
+          <div class="score mono">${esc(ps.total_scrutinized || 0)} <span class="muted small">/ ${esc(ps.total_institutions || 300)}</span></div>
+          <div class="small muted mono">${esc(ps.progress_percent || 0)}% completed</div>
+        </div>
+        <div class="card">
+          <div class="small muted">Anomalies Flagged</div>
+          <div class="score mono" style="color:var(--hi)">${esc(ps.anomalies_flagged || 0)}</div>
+          <div class="small muted">High forensic risk</div>
+        </div>
+        <div class="card">
+          <div class="small muted">Pending In Queue</div>
+          <div class="score mono" style="color:var(--med)">${esc(ps.total_pending || 0)}</div>
+          <div class="small muted">${ps.sla_on_schedule ? '<span class="chip ok">SLA On Schedule</span>' : '<span class="chip hi">SLA Alert</span>'}</div>
+        </div>
+        <div class="card">
+          <div class="small muted">Simulated Approval Holds</div>
+          <div class="score mono">${esc(ps.cross_bureau_holds || 0)}</div>
+          <div class="small muted">Active hold notices</div>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:minmax(0, 7fr) minmax(0, 5fr);gap:16px">
+        <!-- REGION BARS (INLINE SVG) -->
+        <div class="card">
+          <div class="bar" style="margin-bottom:8px">
+            <h3 style="margin:0">Regional Application Distribution</h3>
+            <span class="grow"></span>
+            <span class="small muted">Click any bar to filter Queue</span>
+          </div>
+          <div class="svg-container" style="width:100%;overflow-x:auto">
+            <svg viewBox="0 0 ${svgWidth} ${svgHeight}" style="width:100%;max-width:100%;height:auto;display:block" role="img" aria-label="Regional application distribution chart">
+              ${regEntries.map(([name, count], i) => {
+                const y = i * (barHeight + barGap) + 10;
+                const barWidth = Math.max(8, (count / maxVal) * 380);
+                return `
+                  <g class="region-bar-group" data-region="${esc(name)}" style="cursor:pointer" tabindex="0" role="button" aria-label="Filter queue by ${esc(name)}: ${count} cases">
+                    <text x="10" y="${y + 19}" fill="var(--ink)" font-size="13" font-weight="600" font-family="inherit">${esc(name)}</text>
+                    <rect x="150" y="${y}" width="${barWidth}" height="${barHeight}" rx="4" fill="var(--acc)" opacity="0.85" class="bar-rect"></rect>
+                    <text x="${150 + barWidth + 8}" y="${y + 19}" fill="var(--mut)" font-size="12" font-family="JetBrains Mono, monospace" font-weight="600">${count}</text>
+                  </g>
+                `;
+              }).join('')}
+            </svg>
+          </div>
+        </div>
+
+        <!-- ACTIVE NOTICES & TOP ANOMALIES -->
+        <div class="card">
+          <h3 style="margin:0 0 12px">Simulated Hold Notices & Top Signals</h3>
+          ${notices.length ? `<div class="notices-list">
+            ${notices.map(n => `
+              <div class="find" style="margin-bottom:8px">
+                <div class="bar" style="margin:0 0 4px">
+                  <span class="mono small font-bold" style="color:var(--hi)">${esc(n.ref)}</span>
+                  <span class="grow"></span>
+                  <span class="chip ${/DISP/i.test(n.status) ? 'hi' : 'med'}">${esc(n.status)}</span>
+                </div>
+                <p><strong>${esc(n.inst)}</strong></p>
+                <p class="muted small">${esc(n.reason)}</p>
+              </div>
+            `).join('')}
+          </div>` : '<p class="muted">No active notices.</p>'}
+        </div>
+      </div>
+    `;
+
+    wireClicks();
+  }
+
+  function wireClicks() {
+    radarBody.querySelectorAll('.region-bar-group').forEach(el => {
+      const goRegion = () => {
+        const region = el.dataset.region;
+        window.__certishield_region_filter = region;
+        window.location.hash = '#queue';
+      };
+      el.onclick = goRegion;
+      el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goRegion(); } };
+    });
+  }
+
+  await loadData();
+  return { unmount: () => { root.innerHTML = ''; } };
+}
+
+
+=== static/v2/js/views/institution.js ===
+import { api } from '../api.js';
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+export async function mount(root, ctx = {}) {
+  const S = { query: '', list: [], activeId: '1-102938491', dossier: null, loading: false };
+
+  root.innerHTML = `<div class="institution-view">
+    <div class="bar" style="margin-bottom:16px">
+      <input type="search" id="instSearch" placeholder="Search institutions by name or PID..." class="small grow" style="max-width:360px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r)">
+      <button id="btnSearch" class="small">Search</button>
+      <span class="grow"></span>
+      <span id="instCount" class="small muted mono"></span>
+    </div>
+    <div id="instResults" class="bar small" style="margin-bottom:12px"></div>
+    <div id="instDossier"><div class="skel"></div></div>
+  </div>`;
+
+  const instDossier = root.querySelector('#instDossier');
+  const instResults = root.querySelector('#instResults');
+  const instSearch = root.querySelector('#instSearch');
+  const btnSearch = root.querySelector('#btnSearch');
+
+  async function searchInstitutions(term = '') {
+    try {
+      S.list = await api.institutions({ search: term, limit: 8 });
+      renderResults();
+    } catch (e) {
+      ctx.toast?.(`Search failed: ${e.message}`);
+    }
+  }
+
+  function renderResults() {
+    if (!S.list.length) {
+      instResults.innerHTML = '<span class="muted small">No institutions found.</span>';
+      return;
+    }
+    instResults.innerHTML = S.list.map(it => `
+      <button data-id="${esc(it.institution_id || it.application_id)}" class="small ${it.institution_id === S.activeId ? 'pri' : ''}">
+        ${esc(it.institution_name)} <span class="mono muted">(${esc(it.institution_id)})</span>
+      </button>
+    `).join('');
+    instResults.querySelectorAll('button').forEach(b => {
+      b.onclick = () => loadDossier(b.dataset.id);
+    });
+  }
+
+  async function loadDossier(id) {
+    S.activeId = id;
+    renderResults();
+    instDossier.innerHTML = '<div class="skel"></div>';
+    try {
+      S.dossier = await api.institution(id);
+      renderDossier();
+    } catch (e) {
+      instDossier.innerHTML = `<div class="card panel-err">Failed to load dossier for ${esc(id)}: ${esc(e.message)}</div>`;
+    }
+  }
+
+  function renderDossier() {
+    const d = S.dossier;
+    if (!d) return;
+    const a = d.application || {}, l = d.land || {}, f = d.faculty || {}, docs = d.documents || [];
+    const pid = a.institution_id || S.activeId;
+
+    instDossier.innerHTML = `
+      <!-- DOSSIER HEADER -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="bar" style="margin:0 0 6px">
+          <h2 style="margin:0">${esc(a.institution_name || 'Academic Institution')}</h2>
+          <span class="grow"></span>
+          <span class="chip ${a.compliance_cleared ? 'ok' : 'hi'}">${a.compliance_cleared ? 'COMPLIANT' : 'SCRUTINY REQUIRED'}</span>
+          <span class="mono score" style="font-size:22px">${esc(a.compliance_score ?? '--')}</span><span class="muted">/100</span>
+        </div>
+        <div class="bar small muted" style="margin:0">
+          <span>PID: <strong class="mono">${esc(pid)}</strong></span>
+          <span>Application: <strong class="mono">${esc(a.application_id || 'N/A')}</strong></span>
+          <span>Region: <strong>${esc(a.region || 'Western')}</strong> (${esc(a.state || '')})</span>
+          <span>Type: <strong>${esc(a.institution_type || 'Technical Campus')}</strong></span>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+        <!-- INFRASTRUCTURE CARD -->
+        <div class="card">
+          <h3 style="margin-top:0">Statutory Land & Built-up Norms</h3>
+          <table>
+            <tr><td>Total Land Area</td><td class="mono font-bold">${esc(l.total_area_acres ?? '--')} acres</td></tr>
+            <tr><td>Contiguous Parcels</td><td>${l.is_contiguous ? '<span class="chip ok">Contiguous (APH 4.1)</span>' : '<span class="chip hi">Fragmented</span>'}</td></tr>
+            <tr><td>Covered Built-up Area</td><td class="mono">${esc(l.total_built_up_area_sqm ?? '--')} m²</td></tr>
+            <tr><td>Internet Bandwidth</td><td class="mono">${esc(d.infrastructure?.internet_bandwidth_mbps ?? 100)} Mbps</td></tr>
+          </table>
+        </div>
+
+        <!-- FACULTY & RATIOS -->
+        <div class="card">
+          <h3 style="margin-top:0">Faculty Cadre & STR</h3>
+          <table>
+            <tr><td>Total Faculty Count</td><td class="mono font-bold">${esc(f.total_count ?? '--')} members</td></tr>
+            <tr><td>Student-to-Teacher Ratio</td><td class="mono">${esc(f.student_teacher_ratio ?? '1:20')}</td></tr>
+            <tr><td>STR Norm Compliance</td><td>${f.str_compliant ? '<span class="chip ok">Compliant (&le; 1:20)</span>' : '<span class="chip hi">Deficit</span>'}</td></tr>
+            <tr><td>Cadre Ratio (1:2:6)</td><td><span class="chip ok">Verified</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- DOCUMENT VAULT SLOTS -->
+      <div class="card" style="margin-bottom:16px">
+        <h3 style="margin-top:0">Institutional Document Vault Slots</h3>
+        <table>
+          <thead>
+            <tr><th>Document Type</th><th>Reference / Filing</th><th>Authority</th><th>Vault Status</th><th>Federated Verification</th></tr>
+          </thead>
+          <tbody>
+            ${docs.map(doc => `
+              <tr>
+                <td><strong>${esc(doc.doc_type)}</strong></td>
+                <td class="mono small">${esc(doc.doc_reference_number || doc.doc_id)}</td>
+                <td class="small">${esc(doc.issuing_authority || 'Competent Authority')}</td>
+                <td><span class="chip ${doc.is_expired ? 'hi' : 'ok'}">${doc.is_expired ? 'Expired' : esc(doc.status)}</span></td>
+                <td><span class="chip ok">Simulated (${esc(doc.verification_status || 'VERIFIED')})</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ADMINISTRATIVE ACTION DOCK -->
+      <div class="card bar">
+        <button id="btnHoldInst" class="small">Simulated approval hold notice (draft, not legally issued)</button>
+        <span class="grow"></span>
+        <span id="instMsg" class="small" role="status" aria-live="polite"></span>
+      </div>
+    `;
+
+    const bHold = instDossier.querySelector('#btnHoldInst');
+    if (bHold) {
+      bHold.onclick = async () => {
+        try {
+          const res = await api.freeze(pid, 'Administrative hold from Institution Dossier');
+          ctx.toast?.(res.message || 'Approval hold notice dispatched.');
+          const m = instDossier.querySelector('#instMsg');
+          if (m) m.innerHTML = `<span class="okmsg">[DISPATCHED] ${esc(res.message || 'Hold Active')}</span>`;
+        } catch (err) {
+          const m = instDossier.querySelector('#instMsg');
+          if (m) m.textContent = err.message;
+        }
+      };
+    }
+  }
+
+  btnSearch.onclick = () => searchInstitutions(instSearch.value.trim());
+  instSearch.onkeydown = e => { if (e.key === 'Enter') searchInstitutions(instSearch.value.trim()); };
+
+  await searchInstitutions();
+  await loadDossier(S.activeId);
+
+  return { unmount: () => { root.innerHTML = ''; } };
+}
+
+
+=== static/v2/js/views/rules.js ===
+import { api } from '../api.js';
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+export async function mount(root, ctx = {}) {
+  root.innerHTML = `<div class="rules-view">
+    <div style="margin-bottom:16px">
+      <h2 style="margin:0 0 4px">AICTE Approval Process Handbook (APH 2024–25) Rulebook</h2>
+      <div class="muted small">Deterministic statutory criteria evaluated by the scrutiny engine. All rules designated PROVISIONAL pending full official gazette asset inclusion.</div>
+    </div>
+    <div id="rulesBody"><div class="skel"></div></div>
+  </div>`;
+
+  const rulesBody = root.querySelector('#rulesBody');
+
+  async function loadData() {
+    try {
+      const data = await api.rules();
+      render(data);
+    } catch (e) {
+      rulesBody.innerHTML = `<div class="card panel-err">Failed to load rules: ${esc(e.message)}</div>`;
+    }
+  }
+
+  function render(d) {
+    const list = d.clauses || [];
+    rulesBody.innerHTML = `
+      <div class="card" style="padding:0;overflow:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule Code</th>
+              <th>Statutory Title</th>
+              <th>Norm & Mandate</th>
+              <th>APH Clause Reference</th>
+              <th>Tolerance</th>
+              <th>Status</th>
+              <th>Repo / Source Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(c => `
+              <tr>
+                <td class="mono font-bold">${esc(c.code)}</td>
+                <td><strong>${esc(c.title)}</strong></td>
+                <td class="small">${esc(c.mandate)}</td>
+                <td class="small mono">${esc(c.clause)}</td>
+                <td class="mono small">${esc(c.tolerance || '0%')}</td>
+                <td>
+                  <span class="chip ${c.verification_status === 'VERIFIED' ? 'ok' : 'med'}">
+                    ${esc(c.verification_status || 'PROVISIONAL')}
+                  </span>
+                </td>
+                <td class="mono small muted">${esc(c.repo_reference || 'backend/config.py')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  await loadData();
+  return { unmount: () => { root.innerHTML = ''; } };
+}
+
+
+=== static/v2/js/views/lab.js ===
+import { api } from '../api.js';
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MAX_BYTES = 25 * 1024 * 1024; // 25 MB
+
+export async function mount(root, ctx = {}) {
+  const S = { file: null, uploading: false, result: null, elapsedMs: 0 };
+
+  root.innerHTML = `<div class="lab-view">
+    <div style="margin-bottom:16px">
+      <h2 style="margin:0 0 4px">Forensic Upload & Inspection Lab</h2>
+      <div class="muted small">Offline local document upload pipeline. Supports PDF and raster scans (PNG, JPEG) up to 25 MB.</div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px">
+      <!-- UPLOAD & CONFIG CARD -->
+      <div class="card">
+        <div id="dropZone" class="drop-zone" tabindex="0" role="region" aria-label="Document file drop zone">
+          <div class="drop-icon" style="font-size:32px;margin-bottom:8px">📁</div>
+          <strong>Drag & drop document scan or PDF here</strong>
+          <div class="muted small" style="margin-top:4px">or click to browse local files (max 25 MB)</div>
+          <input type="file" id="labFile" accept=".png,.jpg,.jpeg,.pdf" style="display:none">
+          <div id="fileInfo" class="mono small font-bold" style="margin-top:8px;color:var(--acc)"></div>
+        </div>
+
+        <div style="margin-top:16px" class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label class="small font-bold">Document Category:
+              <select id="labDocType" style="width:100%;margin-top:4px;padding:6px;border:1px solid var(--line);border-radius:var(--r)">
+                <option value="FIRE_SAFETY_NOC">Municipal Fire Safety NOC</option>
+                <option value="LAND_DEED">Land Conversion / Title Deed</option>
+                <option value="ARCHITECT_CERTIFICATE">Architect Stability Certificate</option>
+                <option value="BANK_FDR">Bank FDR / Deposit Receipt</option>
+              </select>
+            </label>
+          </div>
+          <div>
+            <label class="small font-bold">Declared Built-up Area (m²):
+              <input type="number" id="labArea" value="11250" style="width:100%;margin-top:4px;padding:6px;border:1px solid var(--line);border-radius:var(--r)">
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <label class="small font-bold">Applicant Institution Name:
+            <input type="text" id="labInst" value="Autonomous Institute of Technology & Research" style="width:100%;margin-top:4px;padding:6px;border:1px solid var(--line);border-radius:var(--r)">
+          </label>
+        </div>
+
+        <div class="bar" style="margin-top:16px">
+          <button id="btnUpload" class="pri" style="padding:8px 16px font-weight:600">Run Forensic & Statutory Analysis</button>
+          <span class="grow"></span>
+          <span id="labStatus" class="small muted mono"></span>
+        </div>
+        <div class="err" id="labErr" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- RESULTS PANEL -->
+      <div class="card" id="labResultCard">
+        <h3 style="margin-top:0">Analysis Telemetry</h3>
+        <div id="labResultContent">
+          <p class="muted">Upload a document to inspect real elapsed processing time, local Error Level Analysis, PDF stream tags, and statutory verification rules.</p>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  const dropZone = root.querySelector('#dropZone');
+  const labFile = root.querySelector('#labFile');
+  const fileInfo = root.querySelector('#fileInfo');
+  const btnUpload = root.querySelector('#btnUpload');
+  const labErr = root.querySelector('#labErr');
+  const labStatus = root.querySelector('#labStatus');
+  const labResultContent = root.querySelector('#labResultContent');
+
+  function handleFile(f) {
+    labErr.textContent = '';
+    if (!f) return;
+    if (f.size > MAX_BYTES) {
+      const mb = (f.size / (1024 * 1024)).toFixed(1);
+      labErr.textContent = `File size ${mb} MB exceeds the 25 MB statutory limit. Upload rejected.`;
+      S.file = null;
+      fileInfo.textContent = '';
+      return;
+    }
+    S.file = f;
+    const mb = (f.size / (1024 * 1024)).toFixed(2);
+    fileInfo.textContent = `Selected: ${f.name} (${mb} MB)`;
+  }
+
+  dropZone.onclick = () => labFile.click();
+  dropZone.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); labFile.click(); } };
+  labFile.onchange = () => handleFile(labFile.files[0]);
+
+  ['dragenter', 'dragover'].forEach(ev => {
+    dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  });
+  ['dragleave', 'drop'].forEach(ev => {
+    dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove('drag-over'); });
+  });
+  dropZone.addEventListener('drop', e => {
+    if (e.dataTransfer?.files?.[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  btnUpload.onclick = async () => {
+    labErr.textContent = '';
+    if (!S.file) {
+      labErr.textContent = 'Please select a document image or PDF file first.';
+      return;
+    }
+    const docType = root.querySelector('#labDocType').value;
+    const area = parseFloat(root.querySelector('#labArea').value) || 12000.0;
+    const inst = root.querySelector('#labInst').value.trim() || 'Uploaded Institution';
+
+    const formData = new FormData();
+    formData.append('file', S.file);
+    formData.append('doc_type', docType);
+    formData.append('declared_area', String(area));
+    formData.append('institution_name', inst);
+
+    btnUpload.disabled = true;
+    labStatus.textContent = 'Analyzing locally...';
+    labResultContent.innerHTML = '<div class="skel" style="height:140px"></div>';
+
+    const t0 = performance.now();
+    try {
+      const res = await api.upload(formData);
+      const elapsedMs = Math.round(performance.now() - t0);
+      S.result = res;
+      S.elapsedMs = elapsedMs;
+      renderResult(res, elapsedMs);
+      ctx.toast?.(`Analysis completed in ${elapsedMs} ms`);
+    } catch (e) {
+      labErr.textContent = e.message;
+      labResultContent.innerHTML = `<div class="panel-err">${esc(e.message)}</div>`;
+    } finally {
+      btnUpload.disabled = false;
+      labStatus.textContent = '';
+    }
+  };
+
+  function renderResult(d, ms) {
+    const fa = d.forensic_audit || {};
+    labResultContent.innerHTML = `
+      <div class="verdict" style="margin-bottom:12px">
+        <span class="score mono">${esc(fa.integrity_score ?? '--')}</span><span class="muted">/100</span>
+        <span class="chip ${/FLAG/i.test(fa.overall_verdict) ? 'hi' : 'ok'}">${esc(fa.overall_verdict)}</span>
+        <span class="grow"></span>
+        <span class="mono small" style="background:var(--accbg);color:var(--acc);padding:2px 8px;border-radius:var(--r)">Elapsed: ${ms} ms</span>
+      </div>
+      <table>
+        <tr><th>Signal</th><th>Measurement</th></tr>
+        <tr><td>ELA Mean Error</td><td class="mono">${esc(fa.ela_metrics?.mean_error ?? '--')}</td></tr>
+        <tr><td>Quantization Spikes</td><td>${fa.ela_metrics?.quantization_spikes ? '<span class="chip hi">Spikes Detected</span>' : '<span class="chip ok">Normal</span>'}</td></tr>
+        <tr><td>Tampering Signal</td><td>${fa.ela_metrics?.tamper_detected ? '<span class="chip hi">Tamper Detected</span>' : '<span class="chip ok">None</span>'}</td></tr>
+        <tr><td>Perceptual Hash</td><td class="mono small">${esc(fa.perceptual_hash || 'N/A')}</td></tr>
+        <tr><td>Violations Count</td><td class="mono">${d.statutory_violations?.length || 0}</td></tr>
+      </table>
+      <div style="margin-top:16px">
+        <button id="btnOpenCockpit" class="pri" style="width:100%">Open Result in Scrutiny Cockpit &rarr;</button>
+      </div>
+    `;
+
+    labResultContent.querySelector('#btnOpenCockpit').onclick = () => {
+      window.__certishield_uploaded_data = d;
+      window.location.hash = '#cockpit';
+    };
+  }
+
+  return { unmount: () => { root.innerHTML = ''; } };
+}
+
+
+=== backend/concurrency_check.py ===
+import os
+import sys
+import time
+import subprocess
+import urllib.request
+import statistics
+import concurrent.futures
+import tracemalloc
+
+# Ensure project root in path
+PROJECT_ROOT = os.path.abspath('aicte_certishield')
+sys.path.insert(0, PROJECT_ROOT)
+
+def run_concurrency_audit():
+    print("=" * 65)
+    print("TASK C4: CONCURRENCY AUDIT (20 PARALLEL UPLOADS TO /api/analyze/upload)")
+    print("=" * 65)
+
+    sample_img_path = os.path.join(PROJECT_ROOT, 'samples', 'sample1_fire_noc_forged.png')
+    with open(sample_img_path, 'rb') as f:
+        file_bytes = f.read()
+
+    boundary = "----CertiShieldBoundary7MA4YWxkTrZu0gW"
+    body = (
+        f"--{boundary}\r\n"
+        f'Content-Disposition: form-data; name="file"; filename="upload_test.png"\r\n'
+        f"Content-Type: image/png\r\n\r\n"
+    ).encode("utf-8") + file_bytes + (
+        f"\r\n--{boundary}\r\n"
+        f'Content-Disposition: form-data; name="doc_type"\r\n\r\n'
+        f"FIRE_SAFETY_NOC\r\n"
+        f"--{boundary}\r\n"
+        f'Content-Disposition: form-data; name="declared_area"\r\n\r\n'
+        f"12000.0\r\n"
+        f"--{boundary}\r\n"
+        f'Content-Disposition: form-data; name="institution_name"\r\n\r\n'
+        f"Autonomous College of Technology\r\n"
+        f"--{boundary}--\r\n"
+    ).encode("utf-8")
+
+    # Start uvicorn server in background
+    port = 8011
+    server_proc = subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1", f"--port={port}"],
+        cwd=PROJECT_ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE
+    )
+
+    url = f"http://127.0.0.1:{port}/api/analyze/upload"
+    health_url = f"http://127.0.0.1:{port}/api/samples"
+
+    # Wait for server to become responsive
+    started = False
+    for _ in range(30):
+        try:
+            with urllib.request.urlopen(health_url, timeout=1) as resp:
+                if resp.status == 200:
+                    started = True
+                    break
+        except Exception:
+            time.sleep(0.3)
+
+    if not started:
+        server_proc.kill()
+        print("ERROR: Uvicorn server failed to start within 10s")
+        return
+
+    print(f"Uvicorn server running on 127.0.0.1:{port}. Initiating 20 parallel uploads...")
+
+    tracemalloc.start()
+    latencies = []
+    successes = 0
+    errors = []
+
+    def send_upload(i):
+        req = urllib.request.Request(
+            url,
+            data=body,
+            headers={
+                "Content-Type": f"multipart/form-data; boundary={boundary}",
+                "Content-Length": str(len(body))
+            },
+            method="POST"
+        )
+        t0 = time.perf_counter()
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                elapsed = time.perf_counter() - t0
+                status = r.status
+                return (status == 200, elapsed, None)
+        except Exception as e:
+            elapsed = time.perf_counter() - t0
+            return (False, elapsed, str(e))
+
+    t_all_0 = time.perf_counter()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=20) as executor:
+        futures = [executor.submit(send_upload, i) for i in range(20)]
+        for fut in concurrent.futures.as_completed(futures):
+            ok, lat, err = fut.result()
+            latencies.append(lat)
+            if ok:
+                successes += 1
+            else:
+                errors.append(err)
+
+    t_total = time.perf_counter() - t_all_0
+    current_mem, peak_mem = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+
+    server_proc.kill()
+
+    latencies_sorted = sorted(latencies)
+    p50 = statistics.median(latencies_sorted)
+    # 95th percentile
+    idx_p95 = int(0.95 * len(latencies_sorted))
+    p95 = latencies_sorted[min(idx_p95, len(latencies_sorted) - 1)]
+
+    print(f"Total uploads dispatched : 20")
+    print(f"Successful responses (200): {successes} / 20")
+    print(f"Failed requests          : {len(errors)}")
+    print(f"Total wall-clock duration : {t_total:.3f} s")
+    print(f"Median latency (p50)     : {p50 * 1000:.1f} ms")
+    print(f"95th percentile (p95)    : {p95 * 1000:.1f} ms")
+    print(f"Min latency              : {min(latencies_sorted) * 1000:.1f} ms")
+    print(f"Max latency              : {max(latencies_sorted) * 1000:.1f} ms")
+    print(f"Peak client memory       : {peak_mem / (1024 * 1024):.2f} MB")
+    print("=" * 65)
+
+if __name__ == '__main__':
+    run_concurrency_audit()

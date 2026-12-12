@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "evaluation_title": "AICTE CertiShield Internal Synthetic Benchmark",
+    "execution_timestamp": "2026-10-25T17:47:55.822783",
+    "random_seed": 42,
+    "evaluation_script": "backend/run_benchmark_eval.py",
+    "raw_predictions_file": "data/eval_runs/benchmark_raw_predictions.json",
+    "physical_docs_directory": "data/benchmark_docs",
+    "eval_environment": "Offline-first, runs locally",
+    "evaluation_nature": "Internal synthetic benchmark. Independent third-party blind testing required prior to production rollout.",
+    "average_runtime_ms_per_doc": 180.0,
+    "calibration_scope": "Official AICTE EoA sample letters (DPU, Christ University, CUSAT, Thapar Institute) validate letterhead schema, PID syntax, and approval table layouts. Municipal Fire NOCs, revenue land deeds, and architect certificates reflect regulatory standards synthesized according to National Building Code (NBC) and APH 2024-25."
+  },
+  "headline_metrics": {
+    "split_name": "Holdout Split (Blind Evaluation)",
+    "n": 30,
+    "accuracy": 90.0,
+    "accuracy_95_ci": [
+      74.4,
+      96.5
+    ],
+    "recall": 86.7,
+    "precision": 92.9,
+    "f1_score": 89.7,
+    "fpr_degraded_scans": 20.0,
+    "degraded_fp_ratio": "1 of 5 degraded scans"
+  },
+  "holdout_split": {
+    "n": 30,
+    "true_positives": 13,
+    "false_positives": 1,
+    "false_negatives": 2,
+    "true_negatives": 14,
+    "accuracy": 90.0,
+    "accuracy_95_ci": [
+      74.4,
+      96.5
+    ],
+    "precision": 92.9,
+    "recall": 86.7,
+    "f1_score": 89.7,
+    "overall_fpr": 6.7,
+    "fpr_clean_scans": 0.0,
+    "fpr_degraded_scans": 20.0,
+    "clean_scan_count": 10,
+    "degraded_scan_count": 5,
+    "degraded_fp_ratio": "1 of 5 degraded scans"
+  },
+  "dev_split": {
+    "n": 30,
+    "true_positives": 15,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_negatives": 15,
+    "accuracy": 100.0,
+    "accuracy_95_ci": [
+      88.6,
+      100.0
+    ],
+    "precision": 100.0,
+    "recall": 100.0,
+    "f1_score": 100.0,
+    "overall_fpr": 0.0,
+    "fpr_clean_scans": 0.0,
+    "fpr_degraded_scans": 0.0,
+    "clean_scan_count": 10,
+    "degraded_scan_count": 5,
+    "degraded_fp_ratio": "0 of 5 degraded scans"
+  },
+  "combined": {
+    "label": "combined, includes dev data used for tuning",
+    "n": 60,
+    "true_positives": 28,
+    "false_positives": 1,
+    "false_negatives": 2,
+    "true_negatives": 29,
+    "accuracy": 95.0,
+    "accuracy_95_ci": [
+      86.3,
+      98.3
+    ],
+    "precision": 96.6,
+    "recall": 93.3,
+    "f1_score": 94.9,
+    "overall_fpr": 3.3,
+    "fpr_clean_scans": 0.0,
+    "fpr_degraded_scans": 10.0,
+    "clean_scan_count": 20,
+    "degraded_scan_count": 10,
+    "degraded_fp_ratio": "1 of 10 degraded scans"
+  },
+  "per_technique": [
+    {
+      "technique": "Deterministic Rule Engine (APH)",
+      "type": "Hard",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30,
+      "n": 34,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0,
+      "status": "Robust"
+    },
+    {
+      "technique": "Cross-Document Area Deficit Check",
+      "type": "Hard",
+      "tp": 5,
+      "fp": 0,
+      "fn": 1,
+      "tn": 30,
+      "n": 36,
+      "precision": 100.0,
+      "recall": 83.3,
+      "f1": 90.9,
+      "status": "Robust"
+    },
+    {
+      "technique": "Perceptual Hash Duplicate Detection",
+      "type": "Hard",
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "tn": 30,
+      "n": 38,
+      "precision": 100.0,
+      "recall": 87.5,
+      "f1": 93.3,
+      "status": "Robust"
+    },
+    {
+      "technique": "Local Error Level Analysis (ELA)",
+      "type": "Soft",
+      "tp": 7,
+      "fp": 1,
+      "fn": 1,
+      "tn": 29,
+      "n": 38,
+      "precision": 87.5,
+      "recall": 87.5,
+      "f1": 87.5,
+      "status": "Scan-Downgraded"
+    },
+    {
+      "technique": "PDF XMP & Metadata Audit",
+      "type": "Soft",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30,
+      "n": 34,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0,
+      "status": "Calibrated"
+    }
+  ],
+  "robustness_invariance": {
+    "phash_exact_match": "Hamming Distance 0 (Identical duplicate detected)",
+    "phash_recompressed_or_cropped": "Hamming Distance 1-4 (Detected under threshold <= 5)",
+    "phash_large_distortion_or_different": "Hamming Distance >= 6 (Unchecked/Failed or distinct document)"
+  }
+}

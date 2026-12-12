@@ -1,0 +1,76 @@
+{
+  "dataset_name": "supplementary, n=6 (Real-Tool Date Splice Test Set)",
+  "evaluation_timestamp": "2026-10-25T18:01:59Z",
+  "total_samples": 6,
+  "true_positives": 0,
+  "false_negatives": 6,
+  "overall_recall": 0.0,
+  "results": [
+    {
+      "sample_id": "SPLICE_REAL_001",
+      "title": "Composite Font Typeface Injection",
+      "technique_description": "Rendered date in serif Times Roman, anti-aliased with bilinear resampling, re-encoded at Quality 95, and composited into Quality 80 baseline.",
+      "image_path": "data/supplementary_splices/SPLICE_REAL_001.png",
+      "mean_error": 0.236,
+      "spike_ratio": 0.0002,
+      "quantization_spikes": false,
+      "tamper_detected": false,
+      "decision": "FN"
+    },
+    {
+      "sample_id": "SPLICE_REAL_002",
+      "title": "Multi-Generation JPEG Compression Divergence",
+      "technique_description": "Date patch pre-compressed at Q98 and pasted onto Q85 canvas, followed by second-generation whole-document re-encoding at Q88.",
+      "image_path": "data/supplementary_splices/SPLICE_REAL_002.png",
+      "mean_error": 0.282,
+      "spike_ratio": 0.0,
+      "quantization_spikes": false,
+      "tamper_detected": false,
+      "decision": "FN"
+    },
+    {
+      "sample_id": "SPLICE_REAL_003",
+      "title": "DCT 8x8 Grid Displacement Splice",
+      "technique_description": "Pasted date box with a 3px horizontal and 5px vertical spatial shift, disrupting the 8x8 JPEG macroblock alignment.",
+      "image_path": "data/supplementary_splices/SPLICE_REAL_003.png",
+      "mean_error": 0.218,
+      "spike_ratio": 0.0,
+      "quantization_spikes": false,
+      "tamper_detected": false,
+      "decision": "FN"
+    },
+    {
+      "sample_id": "SPLICE_REAL_004",
+      "title": "Contrast-Matched Clone-Stamp Simulation",
+      "technique_description": "Sampled parchment background texture from adjoining section, rendered faded ink typography, and pasted without border box.",
+      "image_path": "data/supplementary_splices/SPLICE_REAL_004.png",
+      "mean_error": 0.227,
+      "spike_ratio": 0.0,
+      "quantization_spikes": false,
+      "tamper_detected": false,
+      "decision": "FN"
+    },
+    {
+      "sample_id": "SPLICE_REAL_005",
+      "title": "Print-and-Rescan Physical Degradation",
+      "technique_description": "Digital date splice followed by 150 DPI optical downsampling, 0.4 degree mechanical skew, spatial sensor grain, and re-digitization.",
+      "image_path": "data/supplementary_splices/SPLICE_REAL_005.png",
+      "mean_error": 2.743,
+      "spike_ratio": 0.0001,
+      "quantization_spikes": false,
+      "tamper_detected": false,
+      "decision": "FN"
+    },
+    {
+      "sample_id": "SPLICE_REAL_006",
+      "title": "Sharp Hard-Edged Cut-and-Paste",
+      "technique_description": "Novice forgery with pure white patch background, high-contrast dark text, hard 3px red border, and zero edge feathering.",
+      "image_path": "data/supplementary_splices/SPLICE_REAL_006.png",
+      "mean_error": 0.263,
+      "spike_ratio": 0.0009,
+      "quantization_spikes": false,
+      "tamper_detected": false,
+      "decision": "FN"
+    }
+  ]
+}

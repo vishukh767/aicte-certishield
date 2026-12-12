@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-background":"#0b1c30","on-tertiary-fixed":"#002114","on-secondary-fixed":"#00164e","on-error":"#ffffff","primary-fixed":"#dae2fd","tertiary":"#000000","border-subtle":"#cbd5e1","surface":"#f8f9ff","on-surface-variant":"#45464d","tertiary-container":"#002114","outline-variant":"#c6c6cd","tertiary-fixed-dim":"#68dba9","surface-container-lowest":"#ffffff","border-grid":"#e2e8f0","error":"#ba1a1a","on-tertiary-fixed-variant":"#005137","secondary-container":"#8fa7fe","error-container":"#ffdad6","on-secondary-fixed-variant":"#264191","inverse-primary":"#bec6e0","surface-tint":"#565e74","surface-container-highest":"#d3e4fe","surface-container-low":"#eff4ff","secondary-fixed":"#dce1ff","surface-dim":"#cbdbf5","on-primary-fixed":"#131b2e","outline":"#76777d","severity-medium":"#d97706","surface-container":"#e5eeff","inverse-surface":"#213145","primary":"#000000","on-primary":"#ffffff","surface-panel":"#ffffff","surface-variant":"#d3e4fe","on-tertiary-container":"#069669","secondary-fixed-dim":"#b6c4ff","on-surface":"#0b1c30","inverse-on-surface":"#eaf1ff","severity-low":"#64748b","on-error-container":"#93000a","primary-container":"#131b2e","primary-fixed-dim":"#bec6e0","severity-info":"#94a3b8","status-unverified":"#d97706","on-secondary-container":"#1d3989","status-verified":"#059669","background":"#f8f9ff","surface-bright":"#f8f9ff","on-primary-container":"#7c839b","on-primary-fixed-variant":"#3f465c","surface-container-high":"#dce9ff","secondary":"#4059aa","severity-high":"#f43f5e","surface-canvas":"#f8fafc","tertiary-fixed":"#85f8c4","on-secondary":"#ffffff","status-rejected":"#be123c","on-tertiary":"#ffffff","severity-critical":"#e11d48"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xl":"1.5rem","gutter":"1rem","margin-mobile":"0.75rem","margin":"1.5rem","space-sm":"0.5rem","space-md":"0.75rem","space-xs":"0.25rem","gutter-dense":"0.5rem","space-lg":"1rem"},"fontFamily":{"body-md":["Inter"],"code-tabular":["JetBrains Mono"],"display":["Inter"],"label-md":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"label-lg":["Inter"],"body-sm":["Inter"],"body-lg":["Inter"],"headline-sm":["Inter"],"label-sm":["Inter"],"headline-lg-mobile":["Inter"]},"fontSize":{"body-md":["13px",{"lineHeight":"18px","fontWeight":"400"}],"code-tabular":["12px",{"lineHeight":"16px","fontWeight":"400"}],"display":["30px",{"lineHeight":"36px","letterSpacing":"-0.025em","fontWeight":"700"}],"label-md":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-lg":["13px",{"lineHeight":"18px","fontWeight":"500"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-lg":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-sm":["15px",{"lineHeight":"20px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-sm":["10px",{"lineHeight":"12px","letterSpacing":"0.05em","fontWeight":"600"}],"headline-lg-mobile":["20px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface-canvas font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-primary-container text-on-primary border-b border-inverse-surface"><div class="h-20 w-full px-gutter flex flex-col justify-between pt-space-xs pb-space-xs"><div class="flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><img alt="AICTE Scrutiny Portal Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XLvWtOVANDQiKe3xFz6WYti-ffZKeIBHsGzVLmMsRMr2AuuODZTVl5ykYlldkEUubswcWlsbws_ZFd0ioif8GlyFhUa3wjS7wBXDVUvuueZbeiwXQPmfHunu1UijcOhrW0v4bhxCE40IYyjKY3l4igui-cG5cbSUiGgp0hrWne2O9CKZeUPVE6hMra1XcsEx9Zejt31l3LLx2dmsnCuGez2XlreQCW-i4J9TaLsm1Eb7OE6OSU2O9_eOY"/><div class="flex flex-col"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight font-semibold">AICTE Scrutiny Engine (PS#5)</span><span class="px-space-xs py-0.5 rounded bg-surface-container-low text-on-surface font-code-tabular text-label-sm uppercase font-semibold">v4.2-Forensics</span></div><span class="font-body-sm text-body-sm text-on-primary-container">EoA 2025-26 Document Scrutiny &amp; Forensics</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center bg-inverse-surface p-0.5 rounded border border-border-subtle/20"><button class="px-space-sm py-1 rounded text-on-primary-container font-label-sm text-label-sm hover:text-on-primary transition-colors" type="button">Institution</button><button class="px-space-sm py-1 rounded bg-secondary text-on-secondary font-label-sm text-label-sm font-semibold shadow-sm" type="button">Scrutiny Officer</button><button class="px-space-sm py-1 rounded text-on-primary-container font-label-sm text-label-sm hover:text-on-primary transition-colors" type="button">Regional Director</button></div><div class="flex items-center gap-space-xs"><span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-severity-medium/20 text-severity-medium border border-severity-medium/30 font-code-tabular text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-severity-medium animate-pulse"></span>Offline Demo Mode</span><button class="px-space-xs py-1 rounded bg-inverse-surface hover:bg-surface-container-high hover:text-on-surface text-on-primary font-label-sm text-label-sm border border-border-subtle/20 transition-colors" type="button">Reset Demo</button></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-1.5 px-space-xs py-1 rounded bg-tertiary-container text-on-tertiary-container font-code-tabular text-label-sm border border-on-tertiary-container/30"><span class="w-2 h-2 rounded-full bg-status-verified"></span><span>Local Pipeline Online • 0ms external latency</span></div><div class="hidden md:flex items-center px-space-xs py-1 rounded bg-inverse-surface text-on-primary-container font-code-tabular text-label-sm border border-border-subtle/10">Press ? for shortcuts</div><button aria-label="Notifications" class="relative p-1 text-on-primary-container hover:text-on-primary hover:bg-inverse-surface rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-0.5 right-0.5 w-2 h-2 bg-severity-critical rounded-full ring-2 ring-primary-container"></span></button><div class="flex items-center gap-space-sm pl-space-xs border-l border-border-subtle/20"><img alt="Profile" class="w-8 h-8 rounded-full object-cover border border-border-subtle/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxCodeJiERnSnVsk9pTZn4Q0o6OWt5BWnaf2eC8_jpeDlfCuDT-Ri1n-kon1wnyTWxjVis1VorTpS-ClOX2Ie-t31AfkK2YxlcZczAQaVy-JdtNiZuJ9LHnzG9BQyXcG_JyShWZEl69X5-Cgm2WjequlCSLK0sPDWEe8wTS2kbWnBjMnZNzFqkJb2yitccqe_THa1jF9fC0EpTh8WNlkF0HJxMLzixDhRh9hJeMpXZ0kEKmVs_Z6WI"/><div class="hidden lg:flex flex-col text-left"><span class="font-label-md text-label-md text-on-primary font-semibold leading-none">Dr. A. Sharma</span><span class="font-label-sm text-label-sm text-on-primary-container leading-tight mt-0.5">Senior Scrutiny Officer - Western Region</span></div></div></div></div><nav class="flex items-center gap-space-md overflow-x-auto text-on-primary-container font-label-lg text-label-lg" data-active-classes="border-b-2 border-secondary-fixed text-on-primary font-semibold"><a aria-current="page" class="py-1 transition-colors whitespace-nowrap border-b-2 border-secondary-fixed text-on-primary font-semibold" data-path="review-queue" href="#">Review Queue</a><a class="py-1 text-on-primary-container hover:text-on-primary transition-colors whitespace-nowrap" data-path="document-review" href="#">Document Review</a><a class="py-1 text-on-primary-container hover:text-on-primary transition-colors whitespace-nowrap" data-path="institution-portal" href="#">Institution Portal</a><a class="py-1 text-on-primary-container hover:text-on-primary transition-colors whitespace-nowrap" data-path="risk-radar" href="#">Risk Radar</a><a class="py-1 text-on-primary-container hover:text-on-primary transition-colors whitespace-nowrap" data-path="benchmark-credibility" href="#">Benchmark Credibility</a><a class="py-1 text-on-primary-container hover:text-on-primary transition-colors whitespace-nowrap" data-path="rule-engine" href="#">Rule Engine</a></nav></div></header><aside class="fixed left-0 top-20 bottom-0 w-64 bg-surface-panel border-r border-border-grid z-40 flex flex-col justify-between"><div class="flex flex-col"><div class="px-space-md py-space-sm border-b border-border-grid bg-surface-canvas/50 flex items-center justify-between"><span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">Active Batch: WR-2025-A1</span><span class="font-code-tabular text-label-sm bg-surface-container-high px-1.5 py-0.5 rounded text-on-surface">14 Folios</span></div><nav class="flex flex-col p-space-xs gap-0.5" data-active-classes="bg-surface-container-high text-on-surface font-semibold border-l-2 border-primary"><a aria-current="page" class="flex items-center justify-between px-space-sm py-space-xs rounded transition-colors bg-surface-container-high text-on-surface font-semibold border-l-2 border-primary" data-path="review-queue" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">inbox</span><span class="font-body-sm text-body-sm">Pending Triage</span></div><span class="font-code-tabular text-label-sm bg-severity-medium/10 text-severity-medium px-1 rounded">8</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="document-review" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">verified</span><span class="font-body-sm text-body-sm">Scrutiny Workstation</span></div><span class="font-code-tabular text-label-sm bg-surface-container-highest text-on-surface px-1 rounded">#0842</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="risk-radar" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">shield_with_heart</span><span class="font-body-sm text-body-sm">Forensic Discrepancies</span></div><span class="font-code-tabular text-label-sm bg-error-container text-error px-1 rounded">3 Flagged</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="benchmark-credibility" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">analytics</span><span class="font-body-sm text-body-sm">Affidavit Cross-Checks</span></div><span class="font-code-tabular text-label-sm text-on-surface-variant">98.4%</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="rule-engine" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">rule</span><span class="font-body-sm text-body-sm">APH Compliance Rules</span></div><span class="font-code-tabular text-label-sm text-status-verified font-semibold">Active</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="institution-portal" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">corporate_fare</span><span class="font-body-sm text-body-sm">Applicant Directory</span></div><span class="font-code-tabular text-label-sm text-on-surface-variant">2,104</span></a></nav></div><div class="p-space-sm border-t border-border-grid bg-surface-canvas"><div class="rounded border border-border-grid bg-surface-panel p-space-xs flex flex-col gap-1"><div class="flex items-center justify-between text-label-sm text-on-surface-variant font-code-tabular"><span>OCR ENGINE V3</span><span class="text-status-verified font-semibold">READY</span></div><div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden"><div class="bg-secondary h-full w-[84%]"></div></div><div class="flex justify-between items-center text-label-sm text-on-surface-variant mt-0.5"><span class="font-code-tabular">ELA + EXIF Layer</span><span class="font-code-tabular text-on-surface font-semibold">Armed</span></div></div></div></aside><div class="pl-64"><main class="relative pt-20 w-full min-h-screen bg-surface-canvas"><div class="flex flex-col w-full">
+<!-- Top Command Ribbon & Live Triage Telemetry -->
+<div class="w-full bg-surface-container-low px-gutter py-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary text-on-primary font-code-tabular text-label-md">Q1</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Prioritized Scrutiny Worklist</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-panel text-on-surface-variant font-code-tabular text-label-sm">Batch: WR-2025-A1</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-severity-medium/15 text-severity-medium font-code-tabular text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-severity-medium"></span>LIVE INGEST
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Triage queue ranked by compound forensic risk index (PS#5 EoA Validation pipeline)</p>
+</div>
+</div>
+<!-- Quick Triage Actions -->
+<div class="flex items-center gap-space-sm">
+<button class="inline-flex items-center gap-1.5 px-space-md py-1.5 rounded bg-surface-panel hover:bg-surface-container text-on-surface font-label-md text-label-md shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Scrutiny Log</span>
+<kbd class="ml-1 px-1 py-0.2 rounded bg-surface-container-high text-on-surface font-code-tabular text-label-sm">⌘E</kbd>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-md py-1.5 rounded bg-surface-panel hover:bg-surface-container text-on-surface font-label-md text-label-md shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">assignment_turned_in</span>
+<span>Assign Batch (14)</span>
+</button>
+<div class="flex items-center gap-1.5 px-space-md py-1.5 rounded bg-surface-container text-on-surface-variant font-code-tabular text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-status-verified">cloud_done</span>
+<span>Offline Sync: 60/60 Cached</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary Metric Grid (Header Stats Bar) -->
+<div class="p-gutter">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Metric 1: Total Pending -->
+<div class="bg-surface-panel p-space-md rounded shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Pending</span>
+<span class="p-1 rounded bg-surface-container text-on-surface-variant material-symbols-outlined text-[18px]">pending_actions</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-display text-display text-on-surface font-code-tabular">142</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1 rounded font-code-tabular">3 active tiers</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Active EoA Folios</span>
+<span class="font-code-tabular font-medium text-on-surface">100% indexed</span>
+</div>
+</div>
+<!-- Metric 2: High Risk Flagged -->
+<div class="bg-surface-panel p-space-md rounded shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-severity-critical"></div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-severity-critical uppercase tracking-wider font-semibold">Anomaly Flagged</span>
+<span class="p-1 rounded bg-error-container text-error material-symbols-outlined text-[18px]">emergency</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-display text-display text-severity-critical font-code-tabular">38</span>
+<span class="font-label-sm text-label-sm bg-error-container text-error px-1.5 py-0.5 rounded font-code-tabular font-semibold">Priority Scrutiny</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Risk &gt; 70/100</span>
+<span class="font-code-tabular font-semibold text-severity-critical">26.7% of total</span>
+</div>
+</div>
+<!-- Metric 3: Cross-Doc Mismatches -->
+<div class="bg-surface-panel p-space-md rounded shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-severity-medium"></div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-severity-medium uppercase tracking-wider font-semibold">Cross-Doc Mismatches</span>
+<span class="p-1 rounded bg-severity-medium/10 text-severity-medium material-symbols-outlined text-[18px]">difference</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-display text-display text-severity-medium font-code-tabular">24</span>
+<span class="font-label-sm text-label-sm text-severity-medium bg-severity-medium/10 px-1 rounded font-code-tabular font-semibold">Diff Found</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Deed vs Form Area</span>
+<span class="font-code-tabular font-medium text-on-surface">19 unaligned</span>
+</div>
+</div>
+<!-- Metric 4: Auto-verified & Clean -->
+<div class="bg-surface-panel p-space-md rounded shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-status-verified"></div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-status-verified uppercase tracking-wider font-semibold">Auto-verified &amp; Clean</span>
+<span class="p-1 rounded bg-tertiary-container text-on-tertiary-container material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-display text-display text-status-verified font-code-tabular">80</span>
+<span class="font-label-sm text-label-sm text-status-verified bg-tertiary-container text-on-tertiary-container px-1 rounded font-code-tabular font-semibold">Fast Track</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>No Soft/Hard Flags</span>
+<span class="font-code-tabular font-medium text-status-verified">56.3%</span>
+</div>
+</div>
+<!-- Metric 5: Velocity -->
+<div class="bg-surface-panel p-space-md rounded shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Avg Scrutiny Velocity</span>
+<span class="p-1 rounded bg-surface-container text-on-surface-variant material-symbols-outlined text-[18px]">speed</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display text-on-surface font-code-tabular">4.2</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">mins/doc</span>
+</div>
+<span class="font-label-sm text-label-sm text-status-verified bg-surface-container px-1 rounded font-code-tabular">▲ 18% pace</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Today's Target: 5.0m</span>
+<span class="font-code-tabular font-medium text-status-verified">Nominal</span>
+</div>
+</div>
+</div>
+<!-- Interactive Filter & Slicing Toolbar -->
+<div class="mt-space-md bg-surface-panel p-space-md rounded shadow-sm flex flex-col gap-space-md">
+<!-- Search and Core Category Controls -->
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-2xl">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-9 pr-20 py-2 rounded bg-surface-canvas font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-low transition-all" id="queueSearchInput" placeholder="Search by Institution ID, Application No, Trust, or File Ref (e.g. #MH-2025, Vishwavidyalaya)..." type="text"/>
+<div class="absolute right-2 top-2 flex items-center gap-1">
+<kbd class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-tabular text-label-sm">⌘K</kbd>
+</div>
+</div>
+<!-- AI Verdict Slicer Buttons -->
+<div class="flex items-center flex-wrap gap-1 bg-surface-canvas p-1 rounded">
+<span class="px-2 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">AI Verdict:</span>
+<button class="px-space-sm py-1 rounded bg-surface-panel text-on-surface shadow-sm font-label-md text-label-md font-semibold" type="button">All (142)</button>
+<button class="px-space-sm py-1 rounded text-severity-critical hover:bg-surface-container-high font-label-md text-label-md flex items-center gap-1" type="button">
+<span class="w-2 h-2 rounded-full bg-severity-critical"></span>Flagged High Risk (38)
+          </button>
+<button class="px-space-sm py-1 rounded text-severity-medium hover:bg-surface-container-high font-label-md text-label-md flex items-center gap-1" type="button">
+<span class="w-2 h-2 rounded-full bg-severity-medium"></span>Review Advised (24)
+          </button>
+<button class="px-space-sm py-1 rounded text-status-verified hover:bg-surface-container-high font-label-md text-label-md flex items-center gap-1" type="button">
+<span class="w-2 h-2 rounded-full bg-status-verified"></span>Clean / Compliant (80)
+          </button>
+</div>
+</div>
+<!-- Secondary Slice Bar: Doc Type Chips + Regions + Forensics Toggles -->
+<div class="flex flex-wrap items-center justify-between gap-y-space-sm gap-x-space-md pt-space-xs">
+<!-- Document Type Filter Chips -->
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mr-1">Doc Type:</span>
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold" type="button">All Types</button>
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span>Fire Safety NOC</span>
+<span class="font-code-tabular px-1 py-0.2 rounded bg-surface-panel text-on-surface-variant font-semibold">42</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span>Land Deed</span>
+<span class="font-code-tabular px-1 py-0.2 rounded bg-surface-panel text-on-surface-variant font-semibold">35</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span>Architect Certificate</span>
+<span class="font-code-tabular px-1 py-0.2 rounded bg-surface-panel text-on-surface-variant font-semibold">38</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span>Bank FDR</span>
+<span class="font-code-tabular px-1 py-0.2 rounded bg-surface-panel text-on-surface-variant font-semibold">27</span>
+</button>
+</div>
+<!-- Region & Forensic Slicers -->
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Region Dropdown Emulator -->
+<div class="flex items-center gap-1 bg-surface-canvas px-2.5 py-1 rounded">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">map</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Region:</span>
+<select class="bg-transparent font-label-md text-label-md text-on-surface font-semibold focus:outline-none cursor-pointer">
+<option>Western (Pune/Mumbai)</option>
+<option>Northern (Delhi/UP)</option>
+<option>Southern (Bengaluru/TN)</option>
+<option>Eastern (Kolkata)</option>
+</select>
+</div>
+<!-- Forensics Toggles -->
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-3.5 h-3.5 rounded accent-primary text-primary focus:ring-0" type="checkbox"/>
+<span class="font-label-sm text-label-sm text-on-surface">Show Degraded Scans</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-3.5 h-3.5 rounded accent-error text-error focus:ring-0" type="checkbox"/>
+<span class="font-label-sm text-label-sm text-severity-critical font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-severity-critical"></span>Duplicate Alerts
+            </span>
+</label>
+</div>
+</div>
+</div>
+<!-- Active Filter Indicators / Batch Slicing Info -->
+<div class="mt-space-sm flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant px-space-xs">
+<div class="flex items-center gap-2">
+<span class="font-semibold text-on-surface">Displaying 5 of 142 Documents</span>
+<span>•</span>
+<span class="font-code-tabular">Sorting by: Risk Priority (High → Low)</span>
+<span>•</span>
+<span class="inline-flex items-center gap-1 text-on-tertiary-container font-code-tabular text-label-sm bg-tertiary-container px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[12px]">tune</span>
+          SKIP LOCKED queue active
+        </span>
+</div>
+<div class="flex items-center gap-space-sm text-label-sm font-label-sm">
+<span>Press <kbd class="px-1 py-0.2 rounded bg-surface-container-high font-code-tabular text-on-surface">J</kbd> / <kbd class="px-1 py-0.2 rounded bg-surface-container-high font-code-tabular text-on-surface">K</kbd> to traverse</span>
+<span>Press <kbd class="px-1 py-0.2 rounded bg-surface-container-high font-code-tabular text-on-surface">Enter</kbd> to inspect</span>
+</div>
+</div>
+<!-- Prioritized Scrutiny Worklist Table -->
+<div class="mt-space-xs bg-surface-panel rounded shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-space-sm px-space-md font-semibold text-center w-28" scope="col">Risk Priority</th>
+<th class="py-space-sm px-space-sm font-semibold w-44" scope="col">Application ID</th>
+<th class="py-space-sm px-space-sm font-semibold" scope="col">Institution Name &amp; State</th>
+<th class="py-space-sm px-space-sm font-semibold w-40" scope="col">Document Type</th>
+<th class="py-space-sm px-space-sm font-semibold w-44" scope="col">AI Verdict</th>
+<th class="py-space-sm px-space-sm font-semibold min-w-[280px]" scope="col">Key Flagged Signals</th>
+<th class="py-space-sm px-space-sm font-semibold w-32" scope="col">Scan Quality</th>
+<th class="py-space-sm px-space-sm font-semibold w-24" scope="col">In Queue</th>
+<th class="py-space-sm px-space-md font-semibold text-right w-32" scope="col">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-grid font-body-md text-body-md text-on-surface" id="queueTableBody">
+<!-- ROW 1: CRITICAL FIRE SAFETY VIOLATION -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex flex-col items-center justify-center">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-error-container text-severity-critical font-code-tabular font-bold text-label-md">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>89/100</span>
+</div>
+<span class="text-[9px] font-code-tabular uppercase tracking-wider text-severity-critical mt-0.5 font-bold">Critical</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col">
+<span class="font-code-tabular text-body-md font-bold text-on-surface">#MH-2025-ENG-0842</span>
+<span class="font-code-tabular text-label-sm text-on-surface-variant">Folio #F-0912</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Vishwavidyalaya Inst of Tech</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>Pune, Maharashtra (WR)
+                  </span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px] text-severity-critical">local_fire_department</span>
+                  Fire Safety NOC
+                </span>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-error-container text-severity-critical font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[16px]">cancel</span>
+<span>Reject Proposed</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 rounded bg-error-container text-severity-critical font-code-tabular text-label-sm font-semibold">RULE-FS-04</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface truncate">Expiry tenure violation (&lt;1 yr remaining)</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="px-1 py-0.2 rounded bg-severity-medium/15 text-severity-medium font-code-tabular text-label-sm">ELA Soft</span>
+<span>Stamp artifact anomaly (confidence: 88%)</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex items-center gap-1">
+<span class="px-1.5 py-0.5 rounded bg-severity-medium/15 text-severity-medium font-code-tabular text-label-sm font-medium">168 DPI Skewed</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<span class="font-code-tabular text-body-sm text-severity-critical font-semibold">2h 15m</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<a class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-on-surface-variant font-label-md text-label-md transition-all shadow-sm" data-path="document-review" href="#">
+<span>Review Now</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- ROW 2: LAND DEED DUPLICATE CLONE MATCH -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex flex-col items-center justify-center">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-error-container text-severity-critical font-code-tabular font-bold text-label-md">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>82/100</span>
+</div>
+<span class="text-[9px] font-code-tabular uppercase tracking-wider text-severity-critical mt-0.5 font-bold">Critical</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col">
+<span class="font-code-tabular text-body-md font-bold text-on-surface">#KA-2025-ENG-1104</span>
+<span class="font-code-tabular text-label-sm text-on-surface-variant">Folio #L-3341</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Bangalore Global Academy</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>Bengaluru, Karnataka (SR)
+                  </span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px] text-secondary">landscape</span>
+                  Land Deed (Sale)
+                </span>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-severity-medium/15 text-severity-medium font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[16px]">replay</span>
+<span>Resubmission Advised</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 rounded bg-severity-critical text-on-primary font-code-tabular text-label-sm font-semibold">DUPLICATE REUSE</span>
+<span class="font-body-sm text-body-sm font-semibold text-severity-critical">Match: #KA-2023-ENG-0412</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="font-code-tabular text-label-sm bg-surface-container px-1 rounded">pHash: 0.94</span>
+<span>Survey No. 144/2 matches external application</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex items-center gap-1">
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-code-tabular text-label-sm font-semibold">Clear (250 DPI)</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<span class="font-code-tabular text-body-sm text-severity-medium font-semibold">4h 10m</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<a class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-on-surface-variant font-label-md text-label-md transition-all shadow-sm" data-path="document-review" href="#">
+<span>Review Now</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- ROW 3: BANK FDR DEGRADED / DATE MISMATCH -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex flex-col items-center justify-center">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-severity-medium/15 text-severity-medium font-code-tabular font-bold text-label-md">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span>64/100</span>
+</div>
+<span class="text-[9px] font-code-tabular uppercase tracking-wider text-severity-medium mt-0.5 font-bold">Medium</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col">
+<span class="font-code-tabular text-body-md font-bold text-on-surface">#UP-2025-PHARM-019</span>
+<span class="font-code-tabular text-label-sm text-on-surface-variant">Folio #B-5510</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Saraswati Inst of Pharmacy</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>Lucknow, Uttar Pradesh (NR)
+                  </span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px] text-status-unverified">account_balance</span>
+                  Bank FDR
+                </span>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-severity-medium/15 text-severity-medium font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Review Advised</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface font-code-tabular text-label-sm font-semibold">RULE-FDR-02</span>
+<span class="font-body-sm text-body-sm text-on-surface">Maturity date format mismatch</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="px-1 py-0.2 rounded bg-severity-medium/15 text-severity-medium font-code-tabular text-label-sm">OCR 62%</span>
+<span>Tesseract hin+eng degraded text layer</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex items-center gap-1">
+<span class="px-1.5 py-0.5 rounded bg-severity-medium/15 text-severity-medium font-code-tabular text-label-sm font-semibold">Degraded Scan</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<span class="font-code-tabular text-body-sm text-on-surface-variant">5h 30m</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<a class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-on-surface-variant font-label-md text-label-md transition-all shadow-sm" data-path="document-review" href="#">
+<span>Review Now</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- ROW 4: ARCHITECT CERTIFICATE COMPLIANT -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex flex-col items-center justify-center">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-severity-low font-code-tabular font-bold text-label-md">
+<span class="material-symbols-outlined text-[14px]">check</span>
+<span>22/100</span>
+</div>
+<span class="text-[9px] font-code-tabular uppercase tracking-wider text-severity-low mt-0.5 font-semibold">Low</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col">
+<span class="font-code-tabular text-body-md font-bold text-on-surface">#TN-2025-ENG-3021</span>
+<span class="font-code-tabular text-label-sm text-on-surface-variant">Folio #A-1088</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Chennai Tech Campus</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>Chennai, Tamil Nadu (SR)
+                  </span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">architecture</span>
+                  Architect Cert
+                </span>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-tertiary-container text-on-tertiary-container font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Compliant</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-status-verified text-[16px]">verified</span>
+<span>No hard violations, all APH citations valid</span>
+</div>
+<span class="text-on-surface-variant font-code-tabular text-label-sm">COA Reg No: CA/2012/58914 verified online</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex items-center gap-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-code-tabular text-label-sm">High Res 300 DPI</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<span class="font-code-tabular text-body-sm text-on-surface-variant">6h 12m</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<a class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shadow-sm" data-path="document-review" href="#">
+<span>Review</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- ROW 5: FIRE SAFETY NOC COMPLIANT VERIFIED -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex flex-col items-center justify-center">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-severity-low font-code-tabular font-bold text-label-md">
+<span class="material-symbols-outlined text-[14px]">check</span>
+<span>15/100</span>
+</div>
+<span class="text-[9px] font-code-tabular uppercase tracking-wider text-severity-low mt-0.5 font-semibold">Low</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col">
+<span class="font-code-tabular text-body-md font-bold text-on-surface">#GJ-2025-POLY-0081</span>
+<span class="font-code-tabular text-label-sm text-on-surface-variant">Folio #F-0433</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Gujarat Polytechnic Inst</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>Ahmedabad, Gujarat (WR)
+                  </span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px] text-severity-critical">local_fire_department</span>
+                  Fire Safety NOC
+                </span>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-tertiary-container text-on-tertiary-container font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Compliant</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-status-verified text-[16px]">domain_verification</span>
+<span>Certified copy verified against state fire portal</span>
+</div>
+<span class="text-on-surface-variant font-code-tabular text-label-sm">QR Code payload hash validated matching sign</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<div class="flex items-center gap-1">
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-code-tabular text-label-sm font-semibold">Clear</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm">
+<span class="font-code-tabular text-body-sm text-on-surface-variant">8h 45m</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<a class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shadow-sm" data-path="document-review" href="#">
+<span>Review</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Batch Utility Strip -->
+<div class="bg-surface-canvas px-gutter py-space-sm flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Selected: <strong class="font-code-tabular text-on-surface">0 documents</strong></span>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-container text-on-surface font-label-sm text-label-sm shadow-sm transition-colors" type="button">Select All Visible</button>
+<button class="px-2.5 py-1 rounded bg-surface-panel hover:bg-surface-container text-on-surface font-label-sm text-label-sm shadow-sm transition-colors" type="button">Clear Selection</button>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span>Rows per page:</span>
+<select class="bg-surface-panel px-1.5 py-0.5 rounded font-code-tabular text-on-surface text-label-sm">
+<option>10</option>
+<option selected="">25</option>
+<option>50</option>
+</select>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded bg-surface-container text-on-surface-variant opacity-50 cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<span class="px-2 font-code-tabular text-label-md font-semibold text-on-surface">1 / 6</span>
+<button class="p-1 rounded bg-surface-panel hover:bg-surface-container text-on-surface shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Forensic Pipeline Visualizer & Algorithmic Diagnostics (Bento Grid Bottom Section) -->
+<div class="mt-space-md grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- Card 1: Forensic Detection Confidence Spectrum -->
+<div class="bg-surface-panel p-space-md rounded shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Triage Integrity Distribution</span>
+<span class="font-code-tabular text-label-sm px-1.5 py-0.2 rounded bg-surface-container text-on-surface">WR-2025</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Real-time classification based on 60 benchmark vectors and APH 2025 rules.</p>
+<!-- Mini Bar Chart Component (Inline SVG) -->
+<div class="space-y-space-xs">
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="font-semibold text-severity-critical">Critical / Reject Proposed</span>
+<span class="font-code-tabular font-bold">38 docs (26.7%)</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-severity-critical h-full w-[26.7%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="font-semibold text-severity-medium">Review Advised (Soft Anomaly)</span>
+<span class="font-code-tabular font-bold">24 docs (16.9%)</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-severity-medium h-full w-[16.9%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="font-semibold text-status-verified">Auto-verified / Compliant</span>
+<span class="font-code-tabular font-bold">80 docs (56.4%)</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-status-verified h-full w-[56.4%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex items-center justify-between text-on-surface-variant font-code-tabular text-label-sm">
+<span>Surya OCR Fallback: Tesseract (hin+eng)</span>
+<span class="text-status-verified font-semibold">Optimal</span>
+</div>
+</div>
+<!-- Card 2: Document Reuse & Hash Collision Radar -->
+<div class="bg-surface-panel p-space-md rounded shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Cross-Institution Reuse Radar</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-error-container text-error font-code-tabular text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>1 Active Alert
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Perceptual hash lookup identifying identical scans registered across multiple institutions.</p>
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">pHash Exact Match Detected</span>
+<span class="font-code-tabular text-label-sm bg-error text-on-error px-1.5 rounded font-bold">0.94 Conf</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Land Deed scan uploaded by <strong class="text-on-surface">#KA-2025-ENG-1104</strong> matches archived deed from <strong class="text-on-surface">#KA-2023-ENG-0412</strong>.
+            </p>
+<div class="flex items-center gap-2 mt-1">
+<button class="px-2 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-on-surface-variant transition-colors" type="button">
+                Open Side-by-Side Diff
+              </button>
+<button class="px-2 py-1 rounded bg-surface-panel text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors" type="button">
+                Dismiss Flag
+              </button>
+</div>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between text-on-surface-variant font-code-tabular text-label-sm">
+<span>Cross-institutional dataset index</span>
+<span class="text-on-surface font-medium">Postgres SKIP LOCKED</span>
+</div>
+</div>
+<!-- Card 3: Handbook Rule Verification Status -->
+<div class="bg-surface-panel p-space-md rounded shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">APH 2025-26 Rule Citations</span>
+<span class="font-code-tabular text-label-sm px-1.5 py-0.2 rounded bg-tertiary-container text-on-tertiary-container font-semibold">Live Handbook</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Every cited handbook clause requires officer confirmation against apex regulatory standards.</p>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between p-1.5 rounded bg-surface-container-low font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="px-1 rounded bg-surface-panel font-code-tabular text-label-sm font-bold text-on-surface">RULE-FS-04</span>
+<span class="truncate max-w-[160px] text-on-surface font-medium">Fire NOC Validity Period</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-code-tabular text-label-sm font-semibold">VERIFIED</span>
+</div>
+<div class="flex items-center justify-between p-1.5 rounded bg-surface-container-low font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="px-1 rounded bg-surface-panel font-code-tabular text-label-sm font-bold text-on-surface">RULE-LD-09</span>
+<span class="truncate max-w-[160px] text-on-surface font-medium">Contiguous Land Requirement</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-code-tabular text-label-sm font-semibold">VERIFIED</span>
+</div>
+<div class="flex items-center justify-between p-1.5 rounded bg-surface-container-low font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="px-1 rounded bg-surface-panel font-code-tabular text-label-sm font-bold text-on-surface">RULE-FDR-02</span>
+<span class="truncate max-w-[160px] text-on-surface font-medium">Joint Encumbrance Clause</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-severity-medium/15 text-severity-medium font-code-tabular text-label-sm font-semibold">PENDING AUDIT</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between text-on-surface-variant font-code-tabular text-label-sm">
+<span>Manual Handbook sync: 14 mins ago</span>
+<a class="text-secondary font-semibold hover:underline" data-path="rule-engine" href="#">Configure Rules →</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    // Keyboard navigation between rows (j / k keys)
+    let selectedRowIndex = 0;
+    const tableBody = document.getElementById('queueTableBody');
+    if (!tableBody) return;
+    const rows = tableBody.querySelectorAll('tr');
+
+    function highlightRow(index) {
+      rows.forEach((row, idx) => {
+        if (idx === index) {
+          row.classList.add('bg-surface-container');
+        } else {
+          row.classList.remove('bg-surface-container');
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      // Avoid hotkeys when typing in search input
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+      if (e.key === 'j' || e.key === 'ArrowDown') {
+        if (selectedRowIndex < rows.length - 1) {
+          selectedRowIndex++;
+          highlightRow(selectedRowIndex);
+        }
+      } else if (e.key === 'k' || e.key === 'ArrowUp') {
+        if (selectedRowIndex > 0) {
+          selectedRowIndex--;
+          highlightRow(selectedRowIndex);
+        }
+      } else if (e.key === 'Enter') {
+        const link = rows[selectedRowIndex]?.querySelector('a[data-path="document-review"]');
+        if (link) link.click();
+      }
+    });
+
+    // Real-time table filter search demo
+    const searchInput = document.getElementById('queueSearchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        rows.forEach(row => {
+          const text = row.innerText.toLowerCase();
+          row.style.display = text.includes(query) ? '' : 'none';
+        });
+      });
+    }
+  })();
+</script></main></div></body></html>

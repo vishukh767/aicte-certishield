@@ -1,0 +1,1562 @@
+[
+  {
+    "doc_id": "DOC-DEV-AUTH-001",
+    "split": "dev",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1168,
+    "features": {
+      "mean_err": 0.244,
+      "spike_ratio": 0.0,
+      "phash": "b53fe0c0d292e6a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-AUTH-002",
+    "split": "dev",
+    "category": "LAND_DEED",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1094,
+    "features": {
+      "mean_err": 0.223,
+      "spike_ratio": 0.0,
+      "phash": "8d373f4b90d24ab4",
+      "phash_dist": 26,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-AUTH-003",
+    "split": "dev",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1134,
+    "features": {
+      "mean_err": 0.298,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-AUTH-004",
+    "split": "dev",
+    "category": "BANK_FDR",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.122,
+    "features": {
+      "mean_err": 0.062,
+      "spike_ratio": 0.0,
+      "phash": "bf3f3fccc8c0c0c0",
+      "phash_dist": 18,
+      "pdf_producer": "Government of Maharashtra e-Governance Portal",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-AUTH-005",
+    "split": "dev",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1122,
+    "features": {
+      "mean_err": 0.244,
+      "spike_ratio": 0.0,
+      "phash": "b53fe0c0d292e6a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-AUTH-006",
+    "split": "dev",
+    "category": "LAND_DEED",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1094,
+    "features": {
+      "mean_err": 0.223,
+      "spike_ratio": 0.0,
+      "phash": "8d373f4b90d24ab4",
+      "phash_dist": 26,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-AUTH-007",
+    "split": "dev",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1083,
+    "features": {
+      "mean_err": 0.298,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-AUTH-008",
+    "split": "dev",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1134,
+    "features": {
+      "mean_err": 0.275,
+      "spike_ratio": 0.0,
+      "phash": "b53f8ac0f2d1e0e4",
+      "phash_dist": 22,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-AUTH-009",
+    "split": "dev",
+    "category": "BANK_FDR",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1236,
+    "features": {
+      "mean_err": 0.062,
+      "spike_ratio": 0.0,
+      "phash": "bf3f3fccc8c0c0c0",
+      "phash_dist": 18,
+      "pdf_producer": "Government of Maharashtra e-Governance Portal",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-AUTH-010",
+    "split": "dev",
+    "category": "LAND_DEED",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1101,
+    "features": {
+      "mean_err": 0.223,
+      "spike_ratio": 0.0,
+      "phash": "8d373f4b90d24ab4",
+      "phash_dist": 26,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-DEG-001",
+    "split": "dev",
+    "category": "LAND_DEED",
+    "ground_truth_class": "CLEAN_DEGRADED",
+    "target_technique": "Degraded Scan Robustness",
+    "runtime_sec": 0.1248,
+    "features": {
+      "mean_err": 1.607,
+      "spike_ratio": 0.0,
+      "phash": "8d373f4b90d24ab4",
+      "phash_dist": 26,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-DEG-002",
+    "split": "dev",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "CLEAN_DEGRADED",
+    "target_technique": "Degraded Scan Robustness",
+    "runtime_sec": 0.1997,
+    "features": {
+      "mean_err": 2.039,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-DEG-003",
+    "split": "dev",
+    "category": "LAND_DEED",
+    "ground_truth_class": "CLEAN_DEGRADED",
+    "target_technique": "Degraded Scan Robustness",
+    "runtime_sec": 0.2454,
+    "features": {
+      "mean_err": 2.204,
+      "spike_ratio": 0.0,
+      "phash": "8d353f4b90d2cab4",
+      "phash_dist": 28,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-DEG-004",
+    "split": "dev",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "CLEAN_DEGRADED",
+    "target_technique": "Degraded Scan Robustness",
+    "runtime_sec": 0.2442,
+    "features": {
+      "mean_err": 2.634,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-DEG-005",
+    "split": "dev",
+    "category": "LAND_DEED",
+    "ground_truth_class": "CLEAN_DEGRADED",
+    "target_technique": "Degraded Scan Robustness",
+    "runtime_sec": 0.2229,
+    "features": {
+      "mean_err": 2.648,
+      "spike_ratio": 0.0,
+      "phash": "8d373f4b90d24ab4",
+      "phash_dist": 26,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-SPLICE-001",
+    "split": "dev",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Local Error Level Analysis (ELA)",
+    "runtime_sec": 0.226,
+    "features": {
+      "mean_err": 0.327,
+      "spike_ratio": 0.0013,
+      "phash": "b53ff0d052d286a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 65.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": true,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-SPLICE-002",
+    "split": "dev",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Local Error Level Analysis (ELA)",
+    "runtime_sec": 0.1888,
+    "features": {
+      "mean_err": 0.339,
+      "spike_ratio": 0.0017,
+      "phash": "b53ff0d052d286a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 65.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": true,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-SPLICE-003",
+    "split": "dev",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Local Error Level Analysis (ELA)",
+    "runtime_sec": 0.1951,
+    "features": {
+      "mean_err": 0.351,
+      "spike_ratio": 0.0021,
+      "phash": "b53ff0d052d286a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 65.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": true,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-SPLICE-004",
+    "split": "dev",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Local Error Level Analysis (ELA)",
+    "runtime_sec": 0.1956,
+    "features": {
+      "mean_err": 0.332,
+      "spike_ratio": 0.0015,
+      "phash": "b53ff0d052d286a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 65.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": true,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-HASH-001",
+    "split": "dev",
+    "category": "LAND_DEED",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Perceptual Hash Duplicate Detection",
+    "runtime_sec": 0.1879,
+    "features": {
+      "mean_err": 0.26,
+      "spike_ratio": 0.0,
+      "phash": "bd2f6a9cc0c03ee1",
+      "phash_dist": 0,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 25.0,
+      "system_verdict": "FLAGGED"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": true,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": true
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-HASH-002",
+    "split": "dev",
+    "category": "LAND_DEED",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Perceptual Hash Duplicate Detection",
+    "runtime_sec": 0.1502,
+    "features": {
+      "mean_err": 0.26,
+      "spike_ratio": 0.0,
+      "phash": "bd2f6a9cc0c03ee1",
+      "phash_dist": 0,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 25.0,
+      "system_verdict": "FLAGGED"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": true,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": true
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-HASH-003",
+    "split": "dev",
+    "category": "LAND_DEED",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Perceptual Hash Duplicate Detection",
+    "runtime_sec": 0.1599,
+    "features": {
+      "mean_err": 0.266,
+      "spike_ratio": 0.0,
+      "phash": "bd2f6a9cc0c03ee1",
+      "phash_dist": 0,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 25.0,
+      "system_verdict": "FLAGGED"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": true,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": true
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-HASH-004",
+    "split": "dev",
+    "category": "LAND_DEED",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Perceptual Hash Duplicate Detection",
+    "runtime_sec": 0.161,
+    "features": {
+      "mean_err": 0.482,
+      "spike_ratio": 0.0001,
+      "phash": "bd2f6a9cc0c03ee1",
+      "phash_dist": 0,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 25.0,
+      "system_verdict": "FLAGGED"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": true,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": true
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-AREA-001",
+    "split": "dev",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Cross-Document Area Deficit Check",
+    "runtime_sec": 0.1627,
+    "features": {
+      "mean_err": 0.298,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 85.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": true,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-AREA-002",
+    "split": "dev",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Cross-Document Area Deficit Check",
+    "runtime_sec": 0.1698,
+    "features": {
+      "mean_err": 0.298,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 85.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": true,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-AREA-003",
+    "split": "dev",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Cross-Document Area Deficit Check",
+    "runtime_sec": 0.2149,
+    "features": {
+      "mean_err": 0.298,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 85.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": true,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-META-001",
+    "split": "dev",
+    "category": "BANK_FDR",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "PDF XMP & Metadata Audit",
+    "runtime_sec": 0.1899,
+    "features": {
+      "mean_err": 0.062,
+      "spike_ratio": 0.0,
+      "phash": "bf3f3fccc8c0c0c0",
+      "phash_dist": 18,
+      "pdf_producer": "Adobe Photoshop 24.1 (Windows)",
+      "integrity_score": 70.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": true,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-META-002",
+    "split": "dev",
+    "category": "BANK_FDR",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "PDF XMP & Metadata Audit",
+    "runtime_sec": 0.1954,
+    "features": {
+      "mean_err": 0.062,
+      "spike_ratio": 0.0,
+      "phash": "bf3f3fccc8c0c0c0",
+      "phash_dist": 18,
+      "pdf_producer": "Canva PDF Generator v2.3",
+      "integrity_score": 70.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": true,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-RULE-001",
+    "split": "dev",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Deterministic Rule Engine (APH)",
+    "runtime_sec": 0.1489,
+    "features": {
+      "mean_err": 0.245,
+      "spike_ratio": 0.0,
+      "phash": "b53fe0c0d292e6a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 75.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": true
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-DEV-TAMP-RULE-002",
+    "split": "dev",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Deterministic Rule Engine (APH)",
+    "runtime_sec": 0.1706,
+    "features": {
+      "mean_err": 0.301,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86d2dc1",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 85.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": true
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-AUTH-001",
+    "split": "holdout",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1933,
+    "features": {
+      "mean_err": 0.244,
+      "spike_ratio": 0.0,
+      "phash": "b53fe0c0d292e6a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-AUTH-002",
+    "split": "holdout",
+    "category": "LAND_DEED",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1764,
+    "features": {
+      "mean_err": 0.223,
+      "spike_ratio": 0.0,
+      "phash": "8d373f4b90d24ab4",
+      "phash_dist": 26,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-AUTH-003",
+    "split": "holdout",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1712,
+    "features": {
+      "mean_err": 0.298,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-AUTH-004",
+    "split": "holdout",
+    "category": "BANK_FDR",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1897,
+    "features": {
+      "mean_err": 0.062,
+      "spike_ratio": 0.0,
+      "phash": "bf3f3fccc8c0c0c0",
+      "phash_dist": 18,
+      "pdf_producer": "Government of Maharashtra e-Governance Portal",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-AUTH-005",
+    "split": "holdout",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1696,
+    "features": {
+      "mean_err": 0.244,
+      "spike_ratio": 0.0,
+      "phash": "b53fe0c0d292e6a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-AUTH-006",
+    "split": "holdout",
+    "category": "LAND_DEED",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1681,
+    "features": {
+      "mean_err": 0.223,
+      "spike_ratio": 0.0,
+      "phash": "8d373f4b90d24ab4",
+      "phash_dist": 26,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-AUTH-007",
+    "split": "holdout",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1942,
+    "features": {
+      "mean_err": 0.298,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-AUTH-008",
+    "split": "holdout",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1877,
+    "features": {
+      "mean_err": 0.244,
+      "spike_ratio": 0.0,
+      "phash": "b53fe0c0d292e6a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-AUTH-009",
+    "split": "holdout",
+    "category": "BANK_FDR",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1772,
+    "features": {
+      "mean_err": 0.062,
+      "spike_ratio": 0.0,
+      "phash": "bf3f3fccc8c0c0c0",
+      "phash_dist": 18,
+      "pdf_producer": "Government of Maharashtra e-Governance Portal",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-AUTH-010",
+    "split": "holdout",
+    "category": "LAND_DEED",
+    "ground_truth_class": "CLEAN",
+    "target_technique": "Clean Baseline",
+    "runtime_sec": 0.1474,
+    "features": {
+      "mean_err": 0.223,
+      "spike_ratio": 0.0,
+      "phash": "8d373f4b90d24ab4",
+      "phash_dist": 26,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-DEG-001",
+    "split": "holdout",
+    "category": "LAND_DEED",
+    "ground_truth_class": "CLEAN_DEGRADED",
+    "target_technique": "Degraded Scan Robustness",
+    "runtime_sec": 0.2314,
+    "features": {
+      "mean_err": 1.73,
+      "spike_ratio": 0.0,
+      "phash": "8d373f4b90d24ab4",
+      "phash_dist": 26,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-DEG-002",
+    "split": "holdout",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "CLEAN_DEGRADED",
+    "target_technique": "Degraded Scan Robustness",
+    "runtime_sec": 0.1693,
+    "features": {
+      "mean_err": 2.228,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-DEG-003",
+    "split": "holdout",
+    "category": "LAND_DEED",
+    "ground_truth_class": "CLEAN_DEGRADED",
+    "target_technique": "Degraded Scan Robustness",
+    "runtime_sec": 0.159,
+    "features": {
+      "mean_err": 4.614,
+      "spike_ratio": 0.0064,
+      "phash": "8d373f4b90d24ab4",
+      "phash_dist": 26,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 65.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": true,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "FP"
+  },
+  {
+    "doc_id": "DOC-HOLD-DEG-004",
+    "split": "holdout",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "CLEAN_DEGRADED",
+    "target_technique": "Degraded Scan Robustness",
+    "runtime_sec": 0.1932,
+    "features": {
+      "mean_err": 2.465,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-DEG-005",
+    "split": "holdout",
+    "category": "LAND_DEED",
+    "ground_truth_class": "CLEAN_DEGRADED",
+    "target_technique": "Degraded Scan Robustness",
+    "runtime_sec": 0.1875,
+    "features": {
+      "mean_err": 2.54,
+      "spike_ratio": 0.0,
+      "phash": "8d373f4b90d24ab4",
+      "phash_dist": 26,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "TN"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-SPLICE-001",
+    "split": "holdout",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Local Error Level Analysis (ELA)",
+    "runtime_sec": 0.1748,
+    "features": {
+      "mean_err": 0.336,
+      "spike_ratio": 0.0016,
+      "phash": "b53ff0d052d286a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 65.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": true,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-SPLICE-002",
+    "split": "holdout",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Local Error Level Analysis (ELA)",
+    "runtime_sec": 0.2284,
+    "features": {
+      "mean_err": 0.336,
+      "spike_ratio": 0.0016,
+      "phash": "b53ff0d052d286a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 65.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": true,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-SPLICE-003",
+    "split": "holdout",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Local Error Level Analysis (ELA)",
+    "runtime_sec": 0.2161,
+    "features": {
+      "mean_err": 0.336,
+      "spike_ratio": 0.0016,
+      "phash": "b53ff0d052d286a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 65.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": true,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-SPLICE-004",
+    "split": "holdout",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Local Error Level Analysis (ELA)",
+    "runtime_sec": 0.2123,
+    "features": {
+      "mean_err": 0.098,
+      "spike_ratio": 0.0002,
+      "phash": "b53ff0c0d2d286a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "FN"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-HASH-001",
+    "split": "holdout",
+    "category": "LAND_DEED",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Perceptual Hash Duplicate Detection",
+    "runtime_sec": 0.1892,
+    "features": {
+      "mean_err": 0.26,
+      "spike_ratio": 0.0,
+      "phash": "bd2f6a9cc0c03ee1",
+      "phash_dist": 0,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 25.0,
+      "system_verdict": "FLAGGED"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": true,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": true
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-HASH-002",
+    "split": "holdout",
+    "category": "LAND_DEED",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Perceptual Hash Duplicate Detection",
+    "runtime_sec": 0.1711,
+    "features": {
+      "mean_err": 0.26,
+      "spike_ratio": 0.0,
+      "phash": "bd2f6a9cc0c03ee1",
+      "phash_dist": 0,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 25.0,
+      "system_verdict": "FLAGGED"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": true,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": true
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-HASH-003",
+    "split": "holdout",
+    "category": "LAND_DEED",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Perceptual Hash Duplicate Detection",
+    "runtime_sec": 0.2129,
+    "features": {
+      "mean_err": 0.23,
+      "spike_ratio": 0.0,
+      "phash": "bd2f6a9cc0c03ee1",
+      "phash_dist": 0,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 25.0,
+      "system_verdict": "FLAGGED"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": true,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": true
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-HASH-004",
+    "split": "holdout",
+    "category": "LAND_DEED",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Perceptual Hash Duplicate Detection",
+    "runtime_sec": 0.1698,
+    "features": {
+      "mean_err": 0.456,
+      "spike_ratio": 0.0001,
+      "phash": "bd226adcc0c23ee5",
+      "phash_dist": 6,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 75.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": true
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-AREA-001",
+    "split": "holdout",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Cross-Document Area Deficit Check",
+    "runtime_sec": 0.2188,
+    "features": {
+      "mean_err": 0.298,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 85.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": true,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-AREA-002",
+    "split": "holdout",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Cross-Document Area Deficit Check",
+    "runtime_sec": 0.2074,
+    "features": {
+      "mean_err": 0.298,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc2",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 85.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": true,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-AREA-003",
+    "split": "holdout",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Cross-Document Area Deficit Check",
+    "runtime_sec": 0.2338,
+    "features": {
+      "mean_err": 0.297,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86c2fc1",
+      "phash_dist": 14,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 100.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": false,
+    "decision": "FN"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-META-001",
+    "split": "holdout",
+    "category": "BANK_FDR",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "PDF XMP & Metadata Audit",
+    "runtime_sec": 0.2143,
+    "features": {
+      "mean_err": 0.062,
+      "spike_ratio": 0.0,
+      "phash": "bf3f3fccc8c0c0c0",
+      "phash_dist": 18,
+      "pdf_producer": "Adobe Photoshop 24.1 (Windows)",
+      "integrity_score": 70.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": true,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-META-002",
+    "split": "holdout",
+    "category": "BANK_FDR",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "PDF XMP & Metadata Audit",
+    "runtime_sec": 0.292,
+    "features": {
+      "mean_err": 0.062,
+      "spike_ratio": 0.0,
+      "phash": "bf3f3fccc8c0c0c0",
+      "phash_dist": 18,
+      "pdf_producer": "Smallpdf Web Engine",
+      "integrity_score": 70.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": true,
+      "statutory_rules": false
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-RULE-001",
+    "split": "holdout",
+    "category": "FIRE_SAFETY_NOC",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Deterministic Rule Engine (APH)",
+    "runtime_sec": 0.224,
+    "features": {
+      "mean_err": 0.245,
+      "spike_ratio": 0.0,
+      "phash": "b53fe0c0d292e6a5",
+      "phash_dist": 20,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 75.0,
+      "system_verdict": "NEEDS_MANUAL_SCRUTINY"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": true
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  },
+  {
+    "doc_id": "DOC-HOLD-TAMP-RULE-002",
+    "split": "holdout",
+    "category": "ARCHITECT_CERTIFICATE",
+    "ground_truth_class": "TAMPERED",
+    "target_technique": "Deterministic Rule Engine (APH)",
+    "runtime_sec": 0.2267,
+    "features": {
+      "mean_err": 0.3,
+      "spike_ratio": 0.0,
+      "phash": "b53f6ac0c86d2fc0",
+      "phash_dist": 16,
+      "pdf_producer": "Native Scan",
+      "integrity_score": 85.0,
+      "system_verdict": "VERIFIED_COMPLIANT"
+    },
+    "technique_predictions": {
+      "ela": false,
+      "phash": false,
+      "area_deficit": false,
+      "metadata": false,
+      "statutory_rules": true
+    },
+    "overall_predicted_flag": true,
+    "decision": "TP"
+  }
+]
